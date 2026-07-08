@@ -22,8 +22,8 @@ public:
     sc_out<sc_logic> ready;
 
     
-    sc_slave_module<A_WIDTH, SLAVE_D_WIDTH>* slave;
-    AddressMap* memory; 
+    std::shared_ptr<sc_slave_module<A_WIDTH, SLAVE_D_WIDTH>> slave;
+    std::shared_ptr<AddressMap> memory;
 
     
     sc_signal<slave_data_t> slave_input;
@@ -33,7 +33,7 @@ public:
     SC_HAS_PROCESS(sc_wrapper_module);
     
     sc_wrapper_module(sc_module_name name, TraceManager* tf,
-        sc_slave_module<A_WIDTH, SLAVE_D_WIDTH>* slave)
+        std::shared_ptr<sc_slave_module<A_WIDTH, SLAVE_D_WIDTH>> slave)
         : sc_module(name), slave(slave) {
 
         
@@ -41,16 +41,16 @@ public:
 
         
         
-        slave->clk(this->clk);
-        slave->chipSelect(this->chipSelect);
-        slave->read(this->read);
-        slave->write(this->write);
-        slave->address(this->address);
+        this->slave->clk(this->clk);
+        this->slave->chipSelect(this->chipSelect);
+        this->slave->read(this->read);
+        this->slave->write(this->write);
+        this->slave->address(this->address);
 
         
-        slave->input(slave_input);
-        slave->out(slave_out);
-        slave->ready(slave_ready);
+        this->slave->input(slave_input);
+        this->slave->out(slave_out);
+        this->slave->ready(slave_ready);
 
         
         SC_METHOD(input_converter);

@@ -21,7 +21,7 @@ public:
     sc_out<sc_logic> read;
 
     
-    sc_master_module<A_WIDTH, MASTER_D_WIDTH>* master;
+    std::shared_ptr<sc_master_module<A_WIDTH, MASTER_D_WIDTH>> master;
 
     sc_signal<master_data_t> master_input;
     sc_signal<master_data_t> master_out;
@@ -30,7 +30,7 @@ public:
     SC_HAS_PROCESS(sc_master_wrapper_module);
 
     sc_master_wrapper_module(sc_module_name name, TraceManager* tf,
-        sc_master_module<A_WIDTH, MASTER_D_WIDTH>* master)
+        std::shared_ptr<sc_master_module<A_WIDTH, MASTER_D_WIDTH>> master;)
         : sc_module(name), master(master) {
 
         this->master->clk(this->clk);

@@ -1,6 +1,7 @@
 #ifndef SLAVE_MODULE_HPP
 #define SLAVE_MODULE_HPP
 
+#include <memory>
 #include "../addrmap.hpp"
 #include "libs/cc-vrapi/cc_vrapi.hpp"
 
@@ -24,7 +25,8 @@ public:
     sc_in<data_t> input;
     sc_out<data_t> out;
     sc_out<sc_logic> ready;
-    AddressMap* memory;
+    
+    std::shared_ptr<AddressMap> memory;
 
 protected:
 
@@ -32,7 +34,7 @@ protected:
         sc_address_space* space, uint64_t startAddress, uint64_t memorySize)
         : sc_module(name) {
 
-        memory = new AddressMap(startAddress, memorySize, space);
+        memory = std::make_shared<AddressMap>(startAddress, memorySize, space);
 
         if (!tf) return;
 
