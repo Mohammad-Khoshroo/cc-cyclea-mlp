@@ -5,13 +5,13 @@
 #include <cstdint>
 #include <type_traits>
 #include <string>
-#include "include/sc_cast/sc_cast.hpp"
+#include "libs/cc-vrapi/cc_vrapi.hpp"
 #include <map>
 #include <string>
 #include <vector>
 #include <iostream>
 
-using namespace sc_cast;
+using namespace ccvr::cast;
 using namespace sc_dt;
 
 // Structure to hold allocation information

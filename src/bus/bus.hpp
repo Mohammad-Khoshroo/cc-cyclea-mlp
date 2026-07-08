@@ -1,8 +1,8 @@
 #ifndef MASTER_SLAVE_SHARED_BUS_HPP
 #define MASTER_SLAVE_SHARED_BUS_HPP
 
-#include "master_portBundle.hpp"
-#include "slave_portBundle.hpp"
+#include "include/bus-interface/master/portBundle.hpp"
+#include "include/bus-interface/slave/portBundle.hpp"
 
 using namespace sc_dt;
 

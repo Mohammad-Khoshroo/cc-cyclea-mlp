@@ -3,8 +3,10 @@
 
 #include <systemc.h>
 #include <string>
+#include "libs/cc-vrapi/cc_vrapi.hpp"
 
 using namespace sc_dt;
+using namespace ccvr::trace;
 
 template <int A_WIDTH, int D_WIDTH>
 class sc_master_module : public sc_module {
@@ -27,17 +29,17 @@ public:
 
 protected:
 
-    sc_master_module(sc_module_name name, sc_trace_file* tf)
+    sc_master_module(sc_module_name name, TraceManager* tf)
         : sc_module(name)
     {
-        std::string prefix = std::string(name);
-
-        sc_trace(tf, this->address, (prefix + "/address").c_str());
-        sc_trace(tf, this->input, (prefix + "/input").c_str());
-        sc_trace(tf, this->out, (prefix + "/out").c_str());
-        sc_trace(tf, this->read, (prefix + "/read").c_str());
-        sc_trace(tf, this->write, (prefix + "/write").c_str());
-        sc_trace(tf, this->ready, (prefix + "/ready").c_str());
+        if (!tf) return;
+        
+        tf->trace(this->address, "address");
+        tf->trace(this->input,   "input");
+        tf->trace(this->out,     "out");
+        tf->trace(this->read,    "read");
+        tf->trace(this->write,   "write");
+        tf->trace(this->ready,   "ready");
 
     }
 };

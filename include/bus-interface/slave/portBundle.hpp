@@ -4,6 +4,7 @@
 #include "slave_module.hpp"
 
 using namespace sc_dt;
+using namespace ccvr::trace;
 
 template <int A_WIDTH, int D_WIDTH>
 struct sc_slave_portBundle {
@@ -50,14 +51,17 @@ struct sc_slave_portBundle {
     }
 
 
-    void trace(sc_trace_file* tf, std::string prefix) {
-        sc_trace(tf, this->address, (prefix + "/address").c_str());
-        sc_trace(tf, this->input, (prefix + "/input").c_str());
-        sc_trace(tf, this->out, (prefix + "/out").c_str());
-        sc_trace(tf, this->ready, (prefix + "/ready").c_str());
-        sc_trace(tf, this->read, (prefix + "/read").c_str());
-        sc_trace(tf, this->write, (prefix + "/write").c_str());
-        sc_trace(tf, this->chipSelect, (prefix + "/chipSelect").c_str());
+    void trace(TraceManager* tf) {
+        
+        if (!tf) return;
+
+        tf->trace(this->address, "address");
+        tf->trace(this->input, "input");
+        tf->trace(this->out, "out");
+        tf->trace(this->read, "read");
+        tf->trace(this->write, "write");
+        tf->trace(this->ready, "ready");
+        tf->trace(this->chipSelect,"chipselect");
     }
 
 };
