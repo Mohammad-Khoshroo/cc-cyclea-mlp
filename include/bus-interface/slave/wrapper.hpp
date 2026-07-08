@@ -1,5 +1,5 @@
-#ifndef WRAPPER_HPP
-#define WRAPPER_HPP
+#ifndef SLAVE_WRAPPER_HPP
+#define SLAVE_WRAPPER_HPP
 
 #include "slave_module.hpp"
 
@@ -22,7 +22,7 @@ public:
     sc_out<sc_logic> ready;
 
     
-    sc_slave_module<A_WIDTH, SLAVE_D_WIDTH>* slave_inst;
+    sc_slave_module<A_WIDTH, SLAVE_D_WIDTH>* slave;
     AddressMap* memory; 
 
     
@@ -34,10 +34,10 @@ public:
     
     sc_wrapper_module(sc_module_name name, TraceManager* tf,
         sc_slave_module<A_WIDTH, SLAVE_D_WIDTH>* slave)
-        : sc_module(name), slave_inst(slave) {
+        : sc_module(name), slave(slave) {
 
         
-        this->memory = slave->memory;
+        this->memory = this->slave->memory;
 
         
         
@@ -61,13 +61,8 @@ public:
 
         
         if (tf) {
-            tf->trace(this->address, "wrapper_address");
             tf->trace(this->input, "wrapper_input");
             tf->trace(this->out, "wrapper_out");
-            tf->trace(this->read, "wrapper_read");
-            tf->trace(this->write, "wrapper_write");
-            tf->trace(this->ready, "wrapper_ready");
-            tf->trace(this->chipSelect, "wrapper_chipselect");
         }
     }
 
@@ -127,4 +122,4 @@ private:
     }
 };
 
-#endif 
+#endif // SLAVE_WRAPPER_HPP

@@ -21,7 +21,7 @@ public:
     sc_out<sc_logic> read;
 
     
-    sc_master_module<A_WIDTH, MASTER_D_WIDTH>* master_inst;
+    sc_master_module<A_WIDTH, MASTER_D_WIDTH>* master;
 
     sc_signal<master_data_t> master_input;
     sc_signal<master_data_t> master_out;
@@ -31,16 +31,16 @@ public:
 
     sc_master_wrapper_module(sc_module_name name, TraceManager* tf,
         sc_master_module<A_WIDTH, MASTER_D_WIDTH>* master)
-        : sc_module(name), master_inst(master) {
+        : sc_module(name), master(master) {
 
-        master->clk(this->clk);
-        master->address(this->address);
-        master->write(this->write);
-        master->read(this->read);
+        this->master->clk(this->clk);
+        this->master->address(this->address);
+        this->master->write(this->write);
+        this->master->read(this->read);
 
-        master->input(master_input);
-        master->out(master_out);
-        master->ready(master_ready);
+        this->master->input(master_input);
+        this->master->out(master_out);
+        this->master->ready(master_ready);
 
         
         SC_METHOD(input_converter);
@@ -51,11 +51,8 @@ public:
 
         
         if (tf) {
-            tf->trace(this->address, "wrapper_master_address");
             tf->trace(this->input, "wrapper_master_input");
             tf->trace(this->out, "wrapper_master_out");
-            tf->trace(this->read, "wrapper_master_read");
-            tf->trace(this->write, "wrapper_master_write");
             tf->trace(this->ready, "wrapper_master_ready");
         }
     }
@@ -112,4 +109,4 @@ private:
     }
 };
 
-#endif 
+#endif // MASTER_WRAPPER_HPP

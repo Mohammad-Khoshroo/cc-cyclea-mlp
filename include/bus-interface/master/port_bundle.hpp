@@ -49,6 +49,10 @@ struct sc_master_portBundle {
     }
 
     void trace(TraceManager* tf) {
+
+        
+        if (!tf) return;        
+
         tf->trace(this->address,"address");
         tf->trace(this->input, "input");
         tf->trace(this->out,"out");
@@ -59,4 +63,4 @@ struct sc_master_portBundle {
 
 };
 
-#endif
+#endif // MASTER_MODULE_PORTBUNDLE_HPP

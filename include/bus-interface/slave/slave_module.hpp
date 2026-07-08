@@ -29,7 +29,7 @@ public:
 protected:
 
     sc_slave_module(sc_module_name name, TraceManager* tf,
-        sc_address_space* space, uint64_t startAddress, int memorySize)
+        sc_address_space* space, uint64_t startAddress, uint64_t memorySize)
         : sc_module(name) {
 
         memory = new AddressMap(startAddress, memorySize, space);
@@ -44,6 +44,8 @@ protected:
         tf->trace(this->ready, "ready");
         tf->trace(this->chipSelect,"chipselect");
     }
+
+    virtual ~sc_slave_module() { delete memory; }
 
 };
 #endif // SLAVE_MODULE_HPP

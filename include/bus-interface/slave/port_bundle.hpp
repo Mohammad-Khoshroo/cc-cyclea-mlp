@@ -66,4 +66,4 @@ struct sc_slave_portBundle {
 
 };
 
-#endif
+#endif // SLAVE_MODULE_PORTBUNDLE_HPP
