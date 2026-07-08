@@ -2,7 +2,7 @@
 #define SLAVE_MODULE_HPP
 
 #include <memory>
-#include "../addrmap.hpp"
+#include "../../address-mapping/addrmap.hpp"
 #include "libs/cc-vrapi/cc_vrapi.hpp"
 
 using namespace sc_dt;
