@@ -60,53 +60,37 @@ public:
 private:
 
     void input_converter() {
-        
+        bus_data_t bus_data = this->input.read();
+
         if constexpr (BUS_D_WIDTH == MASTER_D_WIDTH) {
-            master_input.write(this->input.read());
+            master_input.write(bus_data);
         }
-        else if constexpr (BUS_D_WIDTH > MASTER_D_WIDTH) {    
-            bus_data_t bus_data = this->input.read();
-            master_data_t master_data;
-            for (int i = 0; i < MASTER_D_WIDTH; i++) {
-                master_data[i] = bus_data[i];
-            }
-            master_input.write(master_data);
+        else if constexpr (BUS_D_WIDTH > MASTER_D_WIDTH) {
+            // Narrowing: LSBs
+            master_input.write(ccvr::concat::lsb<MASTER_D_WIDTH>(bus_data));
         }
         else {
-            bus_data_t bus_data = this->input.read();
-            master_data_t master_data = 0;
-            for (int i = 0; i < BUS_D_WIDTH; i++) {
-                master_data[i] = bus_data[i];
-            }
-            master_input.write(master_data);
+            // Widening: sign-extend
+            master_input.write(ccvr::concat::sign_extend<MASTER_D_WIDTH>(bus_data));
         }
     }
 
-    void output_converter() {
-        
+     void output_converter() {
         master_ready.write(this->ready.read());
 
         if constexpr (BUS_D_WIDTH == MASTER_D_WIDTH) {
             this->out.write(master_out.read());
         }
-        else if constexpr (BUS_D_WIDTH > MASTER_D_WIDTH) {
-            
-            master_data_t master_data = master_out.read();
-            bus_data_t bus_data = 0;
-            for (int i = 0; i < MASTER_D_WIDTH; i++) {
-                bus_data[i] = master_data[i];
-            }
-            this->out.write(bus_data);
+        else if constexpr (MASTER_D_WIDTH > BUS_D_WIDTH) {
+            // Narrowing: LSBs
+            this->out.write(ccvr::concat::lsb<BUS_D_WIDTH>(master_out.read()));
         }
-        else {            
-            master_data_t master_data = master_out.read();
-            bus_data_t bus_data;
-            for (int i = 0; i < BUS_D_WIDTH; i++) {
-                bus_data[i] = master_data[i];
-            }
-            this->out.write(bus_data);
+        else {
+            // Widening: sign-extend
+            this->out.write(ccvr::concat::sign_extend<BUS_D_WIDTH>(master_out.read()));
         }
     }
+
 };
 
 #endif // MASTER_WRAPPER_HPP

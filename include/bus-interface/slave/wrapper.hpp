@@ -69,55 +69,30 @@ public:
 private:
 
     void input_converter() {
-        
+        bus_data_t bus_data = this->input.read();
+
         if constexpr (BUS_D_WIDTH == SLAVE_D_WIDTH) {
-            slave_input.write(this->input.read());
+            slave_input.write(bus_data);
         }
         else if constexpr (BUS_D_WIDTH > SLAVE_D_WIDTH) {
-            
-            bus_data_t bus_data = this->input.read();
-            slave_data_t slave_data;
-            for (int i = 0; i < SLAVE_D_WIDTH; i++) {
-                slave_data[i] = bus_data[i];
-            }
-            slave_input.write(slave_data);
+            slave_input.write(ccvr::concat::lsb<SLAVE_D_WIDTH>(bus_data));
         }
         else {
-            
-            bus_data_t bus_data = this->input.read();
-            slave_data_t slave_data = 0;
-            for (int i = 0; i < BUS_D_WIDTH; i++) {
-                slave_data[i] = bus_data[i];
-            }
-            slave_input.write(slave_data);
+            slave_input.write(ccvr::concat::sign_extend<SLAVE_D_WIDTH>(bus_data));
         }
     }
 
     void output_converter() {
-        
         this->ready.write(slave_ready.read());
 
-        
         if constexpr (BUS_D_WIDTH == SLAVE_D_WIDTH) {
             this->out.write(slave_out.read());
         }
-        else if constexpr (BUS_D_WIDTH > SLAVE_D_WIDTH) {
-            
-            slave_data_t slave_data = slave_out.read();
-            bus_data_t bus_data = 0;
-            for (int i = 0; i < SLAVE_D_WIDTH; i++) {
-                bus_data[i] = slave_data[i];
-            }
-            this->out.write(bus_data);
+        else if constexpr (SLAVE_D_WIDTH > BUS_D_WIDTH) {
+            this->out.write(ccvr::concat::lsb<BUS_D_WIDTH>(slave_out.read()));
         }
         else {
-            
-            slave_data_t slave_data = slave_out.read();
-            bus_data_t bus_data;
-            for (int i = 0; i < BUS_D_WIDTH; i++) {
-                bus_data[i] = slave_data[i];
-            }
-            this->out.write(bus_data);
+            this->out.write(ccvr::concat::sign_extend<BUS_D_WIDTH>(slave_out.read()));
         }
     }
 };
