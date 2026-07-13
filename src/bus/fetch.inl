@@ -76,15 +76,15 @@ void sc_bus<mastersNum, slavesNum, A_WIDTH, D_WIDTH>::fetchSlave()
         {
             targetAddr = _targetAddr;
 
-            const uint64_t _mappedAddr = addressMaps[i]->local(_targetAddr);
-            mappedAddr = _mappedAddr;
+            const uint64_t mappedAddr_ = addressMaps[i]->local(_targetAddr);
+            mappedAddr = mappedAddr_;
 
             selectedSlave = i;
             successful = true;
 
             const auto msg = std::format(
                 "Slave {} selected and successfully fetched — local offset: 0x{:x} (global: 0x{:x})",
-                i, _mappedAddr, _targetAddr
+                i, mappedAddr_, _targetAddr
             );
             SC_REPORT_INFO(log_ctx().c_str(), msg.c_str());
             break;
