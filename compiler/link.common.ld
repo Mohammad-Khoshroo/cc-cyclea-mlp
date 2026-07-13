@@ -4,9 +4,9 @@ __DYNAMIC  =  0;
 MEMORY
 {
     /*tuned segments dimension to allow simulations, modified Gianluca Roascio 1/07/2021*/
-    instrram    : ORIGIN = 0x00000000, LENGTH = 0x055F0 /* 22  K  */
-    dataram     : ORIGIN = 0x00100000, LENGTH = 0x055F0 /* 22  K  */
-    stack       : ORIGIN = 0x001055F0, LENGTH = 0x00A00 /* 2.5 K  */
+    instrram    : ORIGIN = 0x00000000, LENGTH = 0x1000 /* 4 K */
+    dataram     : ORIGIN = 0x00001000, LENGTH = 0x600 /* 1.5 K*/
+    stack       : ORIGIN = 0x00001600, LENGTH = 0xA00 /*2.5 K*/
 }
 
 /* Stack information variables */

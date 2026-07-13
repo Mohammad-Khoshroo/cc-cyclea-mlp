@@ -6,6 +6,7 @@
 
 // Memory subsystem (RAM / ROM / scratchpad)
 #include "memory/memory.hpp"
+#include "memory/wrapper.hpp"
 
 // MMA - Matrix Multiply Accelerator
 #include "mma/mma.hpp"

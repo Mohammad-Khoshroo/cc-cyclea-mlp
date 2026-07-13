@@ -1,19 +1,24 @@
 #ifndef SYSTEM_HPP
 #define SYSTEM_HPP
 
-#include "mma/mma.hpp"
-#include "memory/memory.hpp"
-#include "dma/dma.hpp"
-#include "bus/wrapper.hpp"
-#include "bus/shared_bus.hpp"
-#include "AFTAB_iss/wrapperto32.hpp"
-#include "memory/wrapper8to32.hpp"
-
+#include <systemc.h>
+#include <memory>
 #include <map>
 #include <string>
-#include <utility>
+#include <tuple>
+#include <vector>
+#include <cstdint>
+
+#include "src/peripherals/peripherals.hpp"
+#include "src/bus/bus.hpp"
+#include "include/address-mapping/addrmap.hpp"
+#include "src/core/AFTAB/wrapper.hpp"
+#include "libs/cc-vrapi/cc_vrapi.hpp"
 
 using namespace sc_dt;
+using namespace ccvr::cast;
+using namespace ccvr::report;
+using namespace ccvr::trace;
 
 class System : public sc_module {
 
@@ -24,101 +29,159 @@ class System : public sc_module {
     using data8_t = sc_lv<8>;
     using addr8_t = sc_lv<8>;
 
-
     sc_clock clk;
 
-    sc_address_space* global_space;
-    sc_bus<2, 2, 32, 32>* global_bus;
+    std::unique_ptr<sc_address_space> global_space;
+    std::unique_ptr<sc_address_space> DMA_space;
 
-    sc_address_space* DMA_space;
-    sc_bus<1, 1, 32, 32>* DMA_bus;
+    std::unique_ptr<sc_bus<2, 2, 32, 32>> global_bus;
+    std::unique_ptr<sc_bus<1, 1, 32, 32>> DMA_bus;
 
-    AFTAB::ISS* iss;
-    AFTAB::iss_wrapperto32* iss_wrapper;
+    std::shared_ptr<Memory<32, 8>>                  memory;
+    std::unique_ptr<memory_wrapper8to32<32>>        mem_wrapper;
 
-    Memory<32, 8>* memory;
-    memory_wrapper8to32<32>* mem_wrapper;
-    
-    DMA<32, 32>* dma;
-    MMA<32, 32>* mma;
+    std::shared_ptr<AFTAB::ISS>                     iss;
+    std::unique_ptr<AFTAB::iss_wrapperto32>         iss_wrapper;
+
+    std::unique_ptr<DMA<32, 32>>                    dma;
+    std::unique_ptr<MMA<32, 32>>                    mma;
 
     sc_signal<sc_logic> dma_interrupt;
     sc_signal<sc_logic> mma_interrupt;
     sc_signal<data16_t> reservedInterruptSignals_combined;
 
+    void combine_interrupts();
+    void setup_address_spaces();
+    void setup_buses(TraceManager* tf);
+    void setup_memory(TraceManager* tf);
+    void setup_iss(TraceManager* tf);
+    void setup_dma(TraceManager* tf);
+    void setup_mma(TraceManager* tf);
+    void connect_buses(TraceManager* tf);
+
 public:
     SC_HAS_PROCESS(System);
-    System(sc_module_name name, sc_trace_file* tf)
-        :sc_module(name)
-        , clk("clk", 5, SC_NS)
-    {
-        sc_trace(tf, clk, std::string(name) + "/clk");
 
-        // Global bus (2 masters, 2 slaves)
-        global_space = new sc_address_space;
-        global_bus = new sc_bus<2, 2, 32, 32>("globalBus", tf);
-        global_bus->clk(clk);
-
-        // DMA bus (1 master, 1 slave)
-        DMA_space = new sc_address_space;
-        DMA_bus = new sc_bus<1, 1, 32, 32>("dmaBus", tf);
-        DMA_bus->clk(clk);
-        
-        // Modules
-
-        // Memory
-        memory = new Memory<32, 8>("memory", tf, global_space, 0x105FF0, "/memory/_memory_input.csv", true);
-        mem_wrapper = new memory_wrapper8to32<32>("memory_wrapper", tf, memory);
-        
-        // ISS
-        iss = new AFTAB::ISS("cpu", tf);
-        iss->reservedInterruptSignals(reservedInterruptSignals_combined);
-        
-        iss_wrapper = new AFTAB::iss_wrapperto32("wrapper",tf,iss);
-        iss_wrapper->clk(clk);
-        
-        // DMA
-        std::map<std::string, std::pair<sc_address_space*, uint64_t>> DMA_addrMap
-        {
-            {"config", {global_space, 0x000F} }
-        };
-        dma = new DMA<32, 32>("dma", tf, DMA_addrMap);
-        dma->clk(clk);
-        dma->interrupt(dma_interrupt);
-        
-        // MMA
-        std::map<std::string, std::pair<sc_address_space*, uint64_t>> MMA_addrMap
-        {
-            {"config", {global_space, 0x000F} },
-            {"buffer", {DMA_space, 256} }
-        };
-        mma = new MMA<32, 32>("addAcc", tf, MMA_addrMap);
-        mma->clk(clk);
-        mma->interrupt(mma_interrupt);
-
-
-        // Bus connections
-        global_bus->addMaster(iss_wrapper, tf);
-        global_bus->addMaster(dma->global, tf);
-        global_bus->addSlave(mem_wrapper, tf);
-        global_bus->addSlave(dma->config, tf);
-
-        DMA_bus->addMaster(dma->exclusive, tf);
-        DMA_bus->addSlave(mma->buffer, tf);
-
-
-        SC_METHOD(combine_interrupts);
-        sensitive << dma_interrupt << mma_interrupt;
-
-    }
-
-    void combine_interrupts() {
-        sc_lv<16> temp = "0000000000000000";
-        temp[0] = dma_interrupt.read();
-        temp[1] = mma_interrupt.read();
-        reservedInterruptSignals_combined.write(temp);
-    }
+    System(sc_module_name name, TraceManager* tf);
 };
+
+
+
+
+System::System(sc_module_name name, TraceManager* tf)
+    : sc_module(name)
+    , clk("clk", 5, SC_NS)
+{
+    if (tf) {
+        tf->trace(clk, std::string(name) + "/clk");
+    }
+
+    setup_address_spaces();
+    setup_buses(tf);
+    setup_memory(tf);
+    setup_iss(tf);
+    setup_dma(tf);
+    setup_mma(tf);
+    connect_buses(tf);
+
+    SC_METHOD(combine_interrupts);
+    sensitive << dma_interrupt << mma_interrupt;
+}
+
+void System::setup_address_spaces()
+{
+    global_space = std::make_unique<sc_address_space>();
+    DMA_space = std::make_unique<sc_address_space>();
+}
+
+void System::setup_buses(TraceManager* tf)
+{
+    global_bus = std::make_unique<sc_bus<2, 2, 32, 32>>("globalBus", tf);
+    global_bus->clk(clk);
+
+    DMA_bus = std::make_unique<sc_bus<1, 1, 32, 32>>("dmaBus", tf);
+    DMA_bus->clk(clk);
+}
+
+void System::setup_memory(TraceManager* tf)
+{
+    // Memory starts at 0x00000000, total size 0x2000 (8KB for instrram, dataram, and stack)
+    memory = std::make_shared<Memory<32, 8>>(
+        sc_module_name("memory"),
+        tf,
+        global_space.get(),
+        0x00000000ULL,
+        0x2000ULL,
+        std::string("data/input.csv"),
+        true,
+        std::string(""),
+        std::vector<uint64_t>{}
+    );
+
+
+    mem_wrapper = std::make_unique<memory_wrapper8to32<32>>(
+        "memory_wrapper", tf, memory
+    );
+}
+
+void System::setup_iss(TraceManager* tf)
+{
+    iss = std::make_shared<AFTAB::ISS>("cpu", tf);
+    iss->reservedInterruptSignals(reservedInterruptSignals_combined);
+
+    iss_wrapper = std::make_unique<AFTAB::iss_wrapperto32>("wrapper", tf, iss);
+    iss_wrapper->clk(clk);
+}
+
+void System::setup_dma(TraceManager* tf)
+{
+    std::map<std::string, std::tuple<sc_address_space*, uint64_t, uint64_t>> DMA_addrMap{
+        {"config", {global_space.get(), 0x200000ULL, 0x100ULL}}   // size = 256 bytes
+    };
+
+    dma = std::make_unique<DMA<32, 32>>("dma", tf, DMA_addrMap);
+    dma->clk(clk);
+    dma->interrupt(dma_interrupt);
+}
+
+void System::setup_mma(TraceManager* tf)
+{
+    std::map<std::string, std::tuple<sc_address_space*, uint64_t, uint64_t>> MMA_addrMap{
+        {"config", {global_space.get(), 0x200100ULL, 0x100ULL}},  // global bus: 256 bytes
+        {"buffer", {DMA_space.get(),    0x0ULL,      0x1000ULL}}  // DMA bus: 4KB
+    };
+
+    mma = std::make_unique<MMA<32, 32>>("addAcc", tf, MMA_addrMap);
+    mma->clk(clk);
+    mma->interrupt(mma_interrupt);
+}
+
+void System::connect_buses(TraceManager* tf)
+{
+    // ---- Global bus ----
+    // Masters: ISS wrapper, DMA global distributor
+    global_bus->addMaster(iss_wrapper.get(), tf);
+    global_bus->addMaster(dma->global.get(), tf);
+
+    // Slaves: memory wrapper, DMA config
+    global_bus->addSlave(mem_wrapper.get(), tf);
+    global_bus->addSlave(dma->config.get(), tf);
+
+    // ---- DMA bus ----
+    // Master: DMA exclusive distributor
+    DMA_bus->addMaster(dma->exclusive.get(), tf);
+
+    // Slave: MMA buffer
+    DMA_bus->addSlave(mma->buffer.get(), tf);
+}
+
+void System::combine_interrupts()
+{
+    sc_lv<16> temp = "0000000000000000";
+    temp[0] = dma_interrupt.read();
+    temp[1] = mma_interrupt.read();
+    reservedInterruptSignals_combined.write(temp);
+}
 
 
 #endif // SYSTEM_HPP

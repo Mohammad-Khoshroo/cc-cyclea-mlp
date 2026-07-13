@@ -43,7 +43,7 @@ void machine_trap_handler(void) {
 #define MMA_B_WIDTH     (*(volatile int*)(0x1A110018))
 #define MMA_B_LENGTH    (*(volatile int*)(0x1A11001C))
 
-#define DATA_MEMORY_START_ADDR 0x00100000
+#define DATA_MEMORY_START_ADDR 0x00001000 
 
 #define MMA_INPUT_ADDR  0x0000
 

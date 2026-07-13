@@ -25,5 +25,5 @@ if __name__ == "__main__":
     data_bits = 8  # Example: generate 24-bit memory words
     memory_size = 50
     memory = generate_memory(memory_size, data_bits)
-    write_memory_to_csv("_memory_input.csv", memory)
+    write_memory_to_csv("data/input.csv", memory)
     print(f"Memory dump with {data_bits}-bit data written to memory_dump.csv")

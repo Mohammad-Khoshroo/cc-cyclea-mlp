@@ -1,0 +1,171 @@
+.
+├── compiler
+│   ├── README.txt
+│   ├── byte-mem2word-mem.py
+│   ├── crt0.boot_M.S
+│   ├── guide.txt
+│   ├── link.common.ld
+│   ├── mem-test-generator.py
+│   ├── mlp.csv
+│   ├── mlp.o
+│   ├── mlp.s
+│   ├── mlp.srec
+│   ├── mlpcode.cpp
+│   ├── mlpword.csv
+│   ├── srec-conv.py
+│   ├── srec2hex.py
+│   ├── template.c
+│   ├── test.cpp
+│   ├── test.csv
+│   ├── test.o
+│   ├── test.s
+│   ├── test.srec
+│   ├── testword.csv
+│   ├── v1.cpp
+│   ├── v2.cpp
+│   ├── v3.csv
+│   ├── v3.hex
+│   ├── v3.o
+│   ├── v3.s
+│   ├── v3.srec
+│   └── v3_word.mem
+├── data
+├── docs
+│   ├── AFTAB-DATAPATH.pdf
+│   ├── AFTAB-SRC.rar
+│   ├── AFTAB-USER-MANUAL.pdf
+│   └── SAYAC-SRC.zip
+├── external
+│   └── riscv-gnu-toolchain
+├── include
+│   ├── address-mapping
+│   │   ├── addrmap.hpp
+│   │   ├── addrmap.inl
+│   │   ├── addrspace.inl
+│   │   └── utils.hpp
+│   ├── bus-interface
+│   │   ├── master
+│   │   │   ├── master_module.hpp
+│   │   │   ├── port_bundle.hpp
+│   │   │   └── wrapper.hpp
+│   │   └── slave
+│   │       ├── port_bundle.hpp
+│   │       ├── slave_module.hpp
+│   │       └── wrapper.hpp
+│   └── matrix-2D
+│       ├── matrix.hpp
+│       └── matrix.inl
+├── libs
+│   └── cc-vrapi
+│       ├── cc_vrapi.hpp
+│       ├── csv-parser
+│       │   ├── README.md
+│       │   └── csv.hpp
+│       ├── sc-cast
+│       │   ├── README.md
+│       │   ├── out.log
+│       │   ├── sc-cast-c++17
+│       │   │   ├── sc_bv.hpp
+│       │   │   ├── sc_cast.hpp
+│       │   │   ├── sc_int.hpp
+│       │   │   ├── sc_logic.hpp
+│       │   │   ├── sc_lv.hpp
+│       │   │   └── utils.hpp
+│       │   ├── sc-cast-c++20
+│       │   │   ├── sc_bv.hpp
+│       │   │   ├── sc_cast.hpp
+│       │   │   ├── sc_int.hpp
+│       │   │   ├── sc_logic.hpp
+│       │   │   ├── sc_lv.hpp
+│       │   │   └── utils.hpp
+│       │   └── test_sc_cast.cpp
+│       ├── sc-concat
+│       │   ├── README.md
+│       │   ├── cat.hpp
+│       │   ├── extend.hpp
+│       │   ├── repeat.hpp
+│       │   ├── reverse.hpp
+│       │   ├── sc_concat.hpp
+│       │   ├── slice.hpp
+│       │   ├── test
+│       │   ├── test.cpp
+│       │   └── utils.hpp
+│       ├── sc-report
+│       │   ├── README.md
+│       │   ├── colors.hpp
+│       │   ├── config.hpp
+│       │   ├── diff.hpp
+│       │   ├── filters.hpp
+│       │   ├── formatter.hpp
+│       │   ├── handler.hpp
+│       │   ├── macros.hpp
+│       │   ├── pretest.cpp
+│       │   ├── sc-report.hpp
+│       │   ├── sinks.hpp
+│       │   ├── stats.hpp
+│       │   ├── test.cpp
+│       │   └── utils.hpp
+│       └── sc-trace
+│           ├── README.md
+│           ├── compile.log
+│           ├── json_trace.hpp
+│           ├── pretest-2.cpp
+│           ├── pretest.cpp
+│           ├── sc_trace.hpp
+│           ├── test.cpp
+│           ├── trace.hpp
+│           ├── utils.hpp
+│           ├── viewer.html
+│           ├── watch.hpp
+│           ├── wave.json
+│           ├── wave.vcd
+│           ├── wave.vcd.gz
+│           └── wave_global.json
+├── out.txt
+├── src
+│   ├── bus
+│   │   ├── api.inl
+│   │   ├── bus.hpp
+│   │   ├── bus.inl
+│   │   ├── fetch.inl
+│   │   └── utils.hpp
+│   ├── core
+│   │   └── AFTAB
+│   │       ├── _exception.hpp
+│   │       ├── _instruction.hpp
+│   │       ├── _interrupt.hpp
+│   │       ├── _morph.hpp
+│   │       ├── _utils.hpp
+│   │       ├── iss.hpp
+│   │       ├── structure.hpp
+│   │       ├── table_CSR.hpp
+│   │       ├── table_exception.hpp
+│   │       ├── table_instruction.hpp
+│   │       ├── table_interrupt.hpp
+│   │       ├── table_morph.hpp
+│   │       ├── wrapper.hpp
+│   │       └── wrapper.inl
+│   └── peripherals
+│       ├── dma
+│       │   ├── config.hpp
+│       │   ├── distributor.hpp
+│       │   ├── dma.hpp
+│       │   ├── dma.inl
+│       │   └── sync.hpp
+│       ├── memory
+│       │   ├── io.inl
+│       │   ├── memory.hpp
+│       │   ├── memory.inl
+│       │   ├── wrapper.hpp
+│       │   └── wrapper.inl
+│       ├── mma
+│       │   ├── buffer.hpp
+│       │   ├── buffer.inl
+│       │   ├── config.hpp
+│       │   ├── config.inl
+│       │   ├── mma.hpp
+│       │   ├── mma.inl
+│       │   └── sync.hpp
+│       └── prepherals.hpp
+├── system.hpp
+└── test

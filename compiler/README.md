@@ -68,3 +68,28 @@ riscv32-unknown-elf-objcopy -O srec fibonacci.o fibonacci.srec
 
 
 ~/riscv32-masoft/bin/riscv32-unknown-elf-g++ -march=rv32im_zicsr -o mlp.o mlpcode.cpp
+
+
+
+
+# Compile command
+# compiles a c code and generate an object file
+riscv32-unknown-elf-gcc -march=rv32i_zicsr -o fibonacci.o fibonacci.c
+###################################################################################################################################################################
+# Assembler command
+# converts an object file to an assembly file
+riscv32-unknown-elf-objdump -d fibonacci.o > fibonacci.s
+###################################################################################################################################################################
+# Srecord command
+# converts an object file to an srecord file
+riscv32-unknown-elf-objcopy -O srec fibonacci.o fibonacci.srec
+###################################################################################################################################################################
+# Complete
+# compile c code and creates an object file using startup file and linker setups
+riscv32-unknown-elf-gcc -march=rv32i_zicsr -mabi=ilp32 -nostartfiles -T ./baseFiles/link.common.ld ./baseFiles/crt0.boot_M.S fibonacci/fibonacci.c -o fibonacci.o 
+###################################################################################################################################################################
+# Example
+riscv32-unknown-elf-gcc -march=rv32i_zicsr -mabi=ilp32 -nostartfiles -T ./baseFiles/link.common.ld ./baseFiles/crt0.boot_M.S fibonacci.c -o fibonacci.o 
+riscv32-unknown-elf-objdump -d fibonacci.o > fibonacci.s
+riscv32-unknown-elf-objcopy -O srec fibonacci.o fibonacci.srec
+###################################################################################################################################################################
