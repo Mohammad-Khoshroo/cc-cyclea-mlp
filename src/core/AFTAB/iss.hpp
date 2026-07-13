@@ -2,7 +2,8 @@
 #define AFTAB_ISS_HPP
 
 #include "structure.hpp"
-#include "bus/master_module.hpp"
+#include "include/bus-interface/master/master_module.hpp"
+#include "libs/cc-vrapi/cc_vrapi.hpp"
 
 #define    	PC_INIT				0x0000
 #define    	PCregister			MST.PC
@@ -50,7 +51,7 @@ namespace AFTAB {
 
 
 		SC_HAS_PROCESS(ISS);
-		ISS(sc_module_name name, sc_trace_file* tf) : sc_master_module<32, 8>(name, tf) {
+		ISS(sc_module_name name, TraceManager* tf) : sc_master_module<32, 8>(name, tf) {
 
 			setMorphTABLE();
 

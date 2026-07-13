@@ -1,26 +1,39 @@
 #ifndef DMA_HPP
 #define DMA_HPP
 
-#include "bus/slave_module.hpp"
-#include "bus/master_module.hpp"
-#include "dma_config.hpp"
+#include <systemc.h>
+#include <memory>
+#include <map>
+#include <string>
 #include <tuple>
+#include <cstdint>
+
+#include "include/bus-interface/slave/slave_module.hpp"
+#include "distributor.hpp"
+#include "config.hpp"
+#include "sync.hpp"
+#include "libs/cc-vrapi/cc_vrapi.hpp"
 
 using namespace sc_dt;
+using namespace ccvr::cast;
+using namespace ccvr::report;
 
-template<int, int>
-class DMA;
-
-template<int A_WIDTH, int D_WIDTH>
-class sc_distributor_module : public sc_master_module<A_WIDTH, D_WIDTH> {
-
-    template<int, int> friend class DMA;
-
-public:
-    sc_distributor_module(sc_module_name name, sc_trace_file* tf) : sc_master_module<A_WIDTH, D_WIDTH>(name, tf) {};
-
-};
-
+// ============================================================================
+// DMA — Direct Memory Access controller
+//
+// Modes:
+//   1: config_done  (configuration complete, ready to transfer)
+//   2: Ld           (load: read from global memory → write to exclusive bus)
+//   3: St           (store: read from exclusive bus → write to global memory)
+//
+// Sync flow (event-based):
+//   1. Master writes mode=1 → config_done_ev fires
+//   2. evalTransfer wakes, calls initialize(), waits for start_transfer_ev
+//   3. Master writes mode=2 or 3 → start_transfer_ev fires
+//   4. evalTransfer performs the transfer
+//   5. On completion: transfer_done=true, transfer_done_ev fires
+//   6. Master polls transfer_done via read at config address 4
+// ============================================================================
 
 template<int A_WIDTH, int D_WIDTH>
 class DMA : public sc_module {
@@ -29,180 +42,68 @@ class DMA : public sc_module {
     using data_t = sc_lv<D_WIDTH>;
 
 private:
+    void initialize();
+    void transfer_from_memory_to_other(int offset);
+    void transfer_from_other_to_memory(int offset);
+    void evalTransfer();
 
+    DMA_sync sync_;
 
-    void initialize() {
-
-        global->address = 0;
-        global->out = 0;
-        global->read = SC_LOGIC_0;
-        global->write = SC_LOGIC_0;
-
-        exclusive->address = 0;
-        exclusive->out = 0;
-        exclusive->write = SC_LOGIC_0;
-        exclusive->read = SC_LOGIC_0;
-
-    }
-
-    void transfer_from_memory_to_other(int offset) {
-
-        global->address = fromAddress.read().to_uint64() + offset * 4;
-
-        global->write = SC_LOGIC_0;
-        global->read = SC_LOGIC_1;
-
-        wait(clk.posedge_event());
-        do { wait(clk.posedge_event()); } while (global->ready.read() != SC_LOGIC_1);
-
-        global->write = SC_LOGIC_0;
-        global->read = SC_LOGIC_0;
-
-        // cout << "addr set to : " << toAddress.read().to_uint64() + offset << endl;
-
-        exclusive->address = toAddress.read().to_uint64() + offset;
-
-
-        cout << global->input.read() << endl;
-
-        exclusive->out = global->input;
-
-        exclusive->write = SC_LOGIC_1;
-        exclusive->read = SC_LOGIC_0;
-
-        wait(clk.posedge_event());
-        do { wait(clk.posedge_event()); } while (exclusive->ready.read() != SC_LOGIC_1);
-
-        exclusive->write = SC_LOGIC_0;
-        exclusive->read = SC_LOGIC_0;
-
-    }
-
-    void transfer_from_other_to_memory(int offset) {
-
-        exclusive->address = fromAddress.read().to_uint64() + offset;
-
-        exclusive->write = SC_LOGIC_0;
-        exclusive->read = SC_LOGIC_1;
-
-        wait(clk.posedge_event());
-        do { wait(clk.posedge_event()); } while (exclusive->ready.read() != SC_LOGIC_1);
-
-        exclusive->write = SC_LOGIC_0;
-        exclusive->read = SC_LOGIC_0;
-
-        global->address = toAddress.read().to_uint64() + offset * 4;
-
-        global->out = exclusive->input;
-
-        global->write = SC_LOGIC_1;
-        global->read = SC_LOGIC_0;
-
-        wait(clk.posedge_event());
-        do { wait(clk.posedge_event()); } while (global->ready.read() != SC_LOGIC_1);
-
-
-        global->write = SC_LOGIC_0;
-        global->read = SC_LOGIC_0;
-
-
-    }
-
-    void evalTransfer() {
-
-        while (true) {
-
-            // Wait until the mode is set to "config_is_done" (mode == 1)
-            do { wait(clk.posedge_event()); } while (mode.read() != 1);
-
-            initialize();
-
-            // Wait until the mode is set to "RD" (mode == 2) or "WR" (mode == 3)
-            do { wait(clk.posedge_event()); } while ((mode.read() != 2) && (mode.read() != 3));
-
-            uint64_t _wordsNum = wordsNum.read().to_uint64();
-
-            for (int offset = 0; offset < _wordsNum; ++offset) {
-
-                if (mode.read() != 2 && mode.read() != 3) {
-                    SC_REPORT_FATAL("DMA", "DMA mode changed unexpectedly during transfer.");
-                    break;
-                }
-
-                if (mode.read() == 2)
-                    transfer_from_memory_to_other(offset);
-
-                else if (mode.read() == 3)
-                    transfer_from_other_to_memory(offset);
-
-            }
-
-            interrupt = SC_LOGIC_1;
-
-            is_transfer_done = SC_LOGIC_1; // true
-
-            wait(clk.posedge_event());
-
-            interrupt = SC_LOGIC_0;
-        }
-    }
-
-    sc_signal<data_t> wordsNum;
-    sc_signal<addr_t> fromAddress;  //based on global address mapping
-    sc_signal<addr_t> toAddress;    //based on exclusive DMA bus address mapping
-    sc_signal<data_t> mode;         // config_is_done/ Ld/ St
-
-    sc_signal<sc_logic> is_transfer_done;
-
+    // Register-style signals (config → transfer logic).
+    // sc_buffer: causality-safe + traceable, no event propagation.
+    sc_buffer<data_t> wordsNum;
+    sc_buffer<addr_t> fromAddress;
+    sc_buffer<addr_t> toAddress;
+    sc_buffer<data_t> mode;
 
 public:
+    std::unique_ptr<DMA_configUnit<A_WIDTH, D_WIDTH>>          config;
+    std::unique_ptr<sc_distributor_module<A_WIDTH, D_WIDTH>>   global;
+    std::unique_ptr<sc_distributor_module<A_WIDTH, D_WIDTH>>   exclusive;
 
-    DMA_configUnit<A_WIDTH, D_WIDTH>* config;
-
-    sc_distributor_module<A_WIDTH, D_WIDTH>* global;
-    sc_distributor_module<A_WIDTH, D_WIDTH>* exclusive;
-
-    sc_in<bool> clk;
-    sc_out<sc_logic> interrupt;
-
+    sc_in<bool>       clk;
+    sc_out<sc_logic>  interrupt;
 
     SC_HAS_PROCESS(DMA);
-    DMA(sc_module_name name,
-        sc_trace_file* tf,
-        const std::map<std::string, std::tuple<sc_address_space*, uint64_t, uint64_t>>& addrMaps)
+
+    DMA(sc_module_name name, TraceManager* tf,
+        const std::map<std::string,
+        std::tuple<sc_address_space*, uint64_t, uint64_t>>&addrMaps)
         : sc_module(name)
     {
-        is_transfer_done = SC_LOGIC_0;
+        const std::string prefix = std::string(name);
 
-        std::string prefix = std::string(name);
-        sc_trace(tf, is_transfer_done, (prefix + "/is_transfer_done").c_str());
-
+        // ---- Config unit (slave submodule) ----
         if (auto it = addrMaps.find("config"); it != addrMaps.end())
         {
-            config = new DMA_configUnit<A_WIDTH, D_WIDTH>(
+            config = std::make_unique<DMA_configUnit<A_WIDTH, D_WIDTH>>(
                 (prefix + "_config").c_str(),
                 tf,
-                std::get<0>(it->second), // sc_address_space*
-                std::get<1>(it->second), // startAddress
-                std::get<2>(it->second)  // memorySize
+                std::get<0>(it->second),
+                std::get<1>(it->second),
+                std::get<2>(it->second),
+                sync_
             );
 
             config->clk(this->clk);
-
-            config->is_transfer_done(this->is_transfer_done);
-
             config->wordsNum(this->wordsNum);
             config->fromAddress(this->fromAddress);
             config->toAddress(this->toAddress);
             config->mode(this->mode);
-
+        }
+        else {
+            SC_REPORT_FATAL("DMA", "Missing address map for 'config'");
         }
 
-        global = new sc_distributor_module<A_WIDTH, D_WIDTH>((prefix + "global").c_str(), tf);
+        // ---- Global distributor (master submodule on main bus) ----
+        global = std::make_unique<sc_distributor_module<A_WIDTH, D_WIDTH>>(
+            (prefix + "_global").c_str(), tf);
         global->clk(this->clk);
 
-        exclusive = new sc_distributor_module<A_WIDTH, D_WIDTH>((prefix + "_exclusive").c_str(), tf);
-        global->clk(this->clk);
+        // ---- Exclusive distributor (master submodule on DMA bus) ----
+        exclusive = std::make_unique<sc_distributor_module<A_WIDTH, D_WIDTH>>(
+            (prefix + "_exclusive").c_str(), tf);
+        exclusive->clk(this->clk);
 
         initialize();
 
@@ -211,5 +112,7 @@ public:
     }
 
 };
+
+#include "dma.inl"
 
 #endif // DMA_HPP
