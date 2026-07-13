@@ -1,3 +1,5 @@
+#ifndef MASTER_SLAVE_SHARED_BUS_FETCH
+#define MASTER_SLAVE_SHARED_BUS_FETCH
 
 #include "bus.hpp"
 
@@ -101,3 +103,5 @@ void sc_bus<mastersNum, slavesNum, A_WIDTH, D_WIDTH>::fetchSlave()
     // Let mappedAddr/targetAddr stably set before arbiter reads them
     wait(SC_ZERO_TIME);
 }
+
+#endif // MASTER_SLAVE_SHARED_BUS_FETCH

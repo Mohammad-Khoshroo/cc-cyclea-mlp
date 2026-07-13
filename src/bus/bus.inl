@@ -83,10 +83,10 @@ void sc_bus<mastersNum, slavesNum, A_WIDTH, D_WIDTH>::arbiter()
 
         // Select master + slave for this transaction
         fetchMaster();
-        sc_slave_portBundle<A_WIDTH, D_WIDTH>* slave = &slavePortBundles[selectedSlave];
-
-        fetchSlave();
         sc_master_portBundle<A_WIDTH, D_WIDTH>* master = &masterPortBundles[selectedMaster];
+        
+        fetchSlave();
+        sc_slave_portBundle<A_WIDTH, D_WIDTH>* slave = &slavePortBundles[selectedSlave];
 
 
         // ============================================================
@@ -137,5 +137,6 @@ void sc_bus<mastersNum, slavesNum, A_WIDTH, D_WIDTH>::arbiter()
         }
     }
 }
+
 
 #endif // MASTER_SLAVE_SHARED_BUS_INL

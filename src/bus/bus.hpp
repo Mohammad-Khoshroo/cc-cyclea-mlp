@@ -9,11 +9,22 @@
 #include <format>
 #include <concepts>
 
-//   - Masters are serviced one at a time (blocking bus)
-//   - Arbitration is round-robin
-//   - Address decoding: each slave has an AddressMap; the bus translates
-//     the master's global address to a slave-local offset.
-//
+#include "utils.hpp"
+#include "include/bus-interface/master/port_bundle.hpp"
+#include "include/bus-interface/slave/port_bundle.hpp"
+#include "include/address-mapping/addrmap.hpp"
+#include "libs/cc-vrapi/cc_vrapi.hpp"
+
+using namespace sc_dt;
+using namespace ccvr::cast;
+using namespace ccvr::report;
+namespace tr = ccvr::trace;
+
+// Masters are serviced one at a time (blocking bus)
+// Arbitration is round-robin
+// Address decoding: each slave has an AddressMap; the bus translates
+// the master's global address to a slave-local offset.
+
 template <int mastersNum, int slavesNum, int A_WIDTH, int D_WIDTH>
     requires (mastersNum > 0 && slavesNum > 0 && A_WIDTH > 0 && D_WIDTH > 0)
 class sc_bus : public sc_bus_identifier, public sc_module {
@@ -84,5 +95,10 @@ public:
 
     }
 };
+
+#include "bus.inl"
+#include "api.inl"
+#include "fetch.inl"
+
 
 #endif // MASTER_SLAVE_SHARED_BUS_HPP 

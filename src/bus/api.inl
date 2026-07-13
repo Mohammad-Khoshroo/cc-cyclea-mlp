@@ -1,3 +1,5 @@
+#ifndef MASTER_SLAVE_SHARED_BUS_API
+#define MASTER_SLAVE_SHARED_BUS_API
 
 #include "bus.hpp"
 
@@ -71,3 +73,5 @@ void sc_bus<mastersNum, slavesNum, A_WIDTH, D_WIDTH>::addMaster(
 
     ++availMastersNum;
 }
+
+#endif // MASTER_SLAVE_SHARED_BUS_API

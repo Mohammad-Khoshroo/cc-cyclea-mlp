@@ -1,12 +1,9 @@
-#include "include/bus-interface/master/port_bundle.hpp"
-#include "include/bus-interface/slave/port_bundle.hpp"
-#include "include/address-mapping/addrmap.hpp"
-#include "libs/cc-vrapi/cc_vrapi.hpp"
+#ifndef SC_BUS_UTILS_HPP
+#define SC_BUS_UTILS_HPP
 
-using namespace sc_dt;
-using namespace ccvr::cast;
-using namespace ccvr::report;
-namespace tr = ccvr::trace;
+#include <systemc.h>
+#include <string>
+#include <format>
 
 
 // Helper class for RAII-style mutex locking
@@ -25,11 +22,14 @@ public:
 };
 
 class sc_bus_identifier {
-    static int busID;
+    // static inline (C++17+) avoids ODR violations when this header is
+    // included in multiple translation units.
+    // first bus will get ID = 0
+    static inline int busID = -1;
 public:
     sc_bus_identifier() = default;
     int gen() { return ++busID; }
     static int lastID() { return busID; }
 };
 
-int sc_bus_identifier::busID = -1;
+#endif // SC_BUS_UTILS_HPP
