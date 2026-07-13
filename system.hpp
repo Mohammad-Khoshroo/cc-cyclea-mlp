@@ -88,6 +88,9 @@ System::System(sc_module_name name, TraceManager* tf)
     sensitive << dma_interrupt << mma_interrupt;
 }
 
+
+
+
 void System::setup_address_spaces()
 {
     global_space = std::make_unique<sc_address_space>();

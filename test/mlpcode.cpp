@@ -31,7 +31,6 @@ void machine_trap_handler(void) {
     }
 }
 
-
 // -------- Memory-mapped control (byte-addressed based on AFTAB Environment Memory Map) --------
 #define DMA_MODE        (*(volatile int*)(0x1A110000))  // 1:start, 2:mem->mods, 4:mods->mem
 #define DMA_BLOCK_SIZE  (*(volatile int*)(0x1A110004))  // words to transfer

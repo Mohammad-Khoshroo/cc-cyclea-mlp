@@ -4,3 +4,6 @@
 [submodule "libs/cc-vrapi"]
 	path = libs/cc-vrapi
 	url = git@github.com:Mohammad-Khoshroo/cc-vrapi.git
+[submodule "external/vrsrec-mem"]
+	path = external/vrsrec-mem
+	url = git@github.com:Mohammad-Khoshroo/vrsrec-mem.git
