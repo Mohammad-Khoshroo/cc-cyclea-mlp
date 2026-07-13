@@ -141,4 +141,4 @@ public:
     sc_bus(sc_module_name name, TraceManager* tf);
 };
 
-#endif // MASTER_SLAVE_SHARED_BUS_HPP
+#endif // MASTER_SLAVE_SHARED_BUS_HPP 
