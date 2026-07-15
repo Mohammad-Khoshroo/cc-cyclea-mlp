@@ -1,3 +1,4 @@
 cloc.exe
 .vscode/
 iss/
+external/riscv-gnu-toolchain-app
