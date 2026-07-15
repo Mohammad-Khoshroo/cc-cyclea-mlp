@@ -11,14 +11,26 @@ riscv32-unknown-elf-gcc \
   -nostartfiles \
   -T link/link.common.ld \
   link/crt0.boot_M.S \
-  test/test-name/1.c \
-  -o test/test-name/1.elf
+  test/test-name/src.c \
+  -o test/test-name/src.elf
 ```
 # converts an elf file to an assembly file
 ``` bash
-riscv32-unknown-elf-objdump -d test/test-name/1.elf > test/test-name/1.s
+riscv32-unknown-elf-objdump -d test/test-name/src.elf > test/test-name/src.s
 ```
 # converts an elf file to an srecord file
 ``` bash
-riscv32-unknown-elf-objcopy -O srec test/test-name/1.elf test/test-name/1.srec
+riscv32-unknown-elf-objcopy -O srec test/test-name/src.elf data/src.srec
+```
+
+# use vrsrec-mem to generate memory
+``` bash
+cd test/test-name/
+vrsrec-mem src.srec --csv --with-address --byte-format -o bytes.csv
+
+# if yout memory is word addressable 
+vrsrec-mem group bytes.csv -o words.csv
+
+mv bytes.csv path-to-data/
+
 ```
