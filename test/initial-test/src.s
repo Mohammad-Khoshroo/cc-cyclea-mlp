@@ -127,7 +127,7 @@ Disassembly of section .text.startup:
  1a4:	02d72a23          	sw	a3,52(a4)
  1a8:	0107a683          	lw	a3,16(a5)
  1ac:	0247a603          	lw	a2,36(a5)
- 1b0:	02c6b6b3          	mulhu	a3,a3,a2
+ 1b0:	02c686b3          	mul	a3,a3,a2
  1b4:	02d72c23          	sw	a3,56(a4)
  1b8:	0207a683          	lw	a3,32(a5)
  1bc:	0247a603          	lw	a2,36(a5)

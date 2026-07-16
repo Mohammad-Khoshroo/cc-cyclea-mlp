@@ -127,7 +127,7 @@ namespace AFTAB {
 		data = this->input.read();
 
 		this->read.write(SC_LOGIC_0);
-		
+
 		while (this->ready.read() == SC_LOGIC_1) {
 			wait();
 		}
@@ -181,20 +181,55 @@ namespace AFTAB {
 
 	// }
 
+	// inline void ISS::Write1Byte(data8_t data2write, addr32_t addr) {
+
+	// 	this->address = addr;
+	// 	wait(SC_ZERO_TIME);
+	// 	wait(SC_ZERO_TIME);
+	// 	this->out = data2write;
+
+	// 	while (this->ready.read() != SC_LOGIC_1) wait();
+
+	// 	wait();
+
+	// 	this->out.write("Z");
+	// }
+
+	// inline void ISS::Write1Byte(data8_t data2write, addr32_t addr) {
+	// 	this->address.write(addr);
+	// 	this->out.write(data2write);
+	// 	this->write.write(SC_LOGIC_1);   // Assert write request
+
+	// 	do { wait(); } while (this->ready.read() != SC_LOGIC_1);
+
+	// 	this->write.write(SC_LOGIC_0);   // De-assert after acknowledgment
+
+	// 	while (this->ready.read() == SC_LOGIC_1) { wait(); }
+
+	// 	wait();
+
+	// 	this->out.write("Z");   // Optional: release bus
+	// }
+
 	inline void ISS::Write1Byte(data8_t data2write, addr32_t addr) {
 
-		this->address = addr;
-		wait(SC_ZERO_TIME);
-		wait(SC_ZERO_TIME);
-		this->out = data2write;
+		this->address.write(addr);
+		this->out.write(data2write);
+		this->write.write(SC_LOGIC_1);
 
-		while (this->ready.read() != SC_LOGIC_1) wait();
+		do {
+			wait();
+		} while (this->ready.read() != SC_LOGIC_1);
+
+		this->write.write(SC_LOGIC_0);
+
+		while (this->ready.read() == SC_LOGIC_1) {
+			wait();
+		}
 
 		wait();
-
 		this->out.write("Z");
 	}
-
 
 	inline void ISS::WaitForCycles(AFTAB::Timing N)
 	{

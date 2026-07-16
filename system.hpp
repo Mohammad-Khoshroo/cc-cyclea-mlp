@@ -9,6 +9,7 @@
 #include <vector>
 #include <cstdint>
 
+#include "include/def.hpp"
 #include "src/peripherals/peripherals.hpp"
 #include "src/bus/bus.hpp"
 #include "include/address-mapping/addrmap.hpp"
@@ -123,9 +124,9 @@ void System::setup_memory(TraceManager* tf, JsonTrace* jt)
         global_space.get(),
         0x00000000ULL,
         0x2000ULL,
-        std::string("data/initial-test.csv"),
+        std::string(TEST_MEM),
         true,
-        std::string("out/dump-mem.csv"),
+        std::string(OUT_MEM),
         std::vector<uint64_t>{}
     );
 
@@ -152,8 +153,9 @@ void System::setup_iss(TraceManager* tf, JsonTrace* jt)
 
 void System::setup_dma(TraceManager* tf, JsonTrace* jt)
 {
+    // Base address changed from 0x200000ULL to 0x1A110000ULL to match the software configuration
     std::map<std::string, std::tuple<sc_address_space*, uint64_t, uint64_t>> DMA_addrMap{
-        {"config", {global_space.get(), 0x200000ULL, 0x100ULL}}   // size = 256 bytes
+        {"config", {global_space.get(), 0x1A110000ULL, 0x10ULL}}   // size = 16 bytes (4 registers * 4 bytes)
     };
 
     dma = std::make_unique<DMA<32, 32>>("dma", tf, DMA_addrMap);
@@ -163,9 +165,10 @@ void System::setup_dma(TraceManager* tf, JsonTrace* jt)
 
 void System::setup_mma(TraceManager* tf, JsonTrace* jt)
 {
+    // Config base address changed from 0x200100ULL to 0x1A110010ULL to match the software configuration
     std::map<std::string, std::tuple<sc_address_space*, uint64_t, uint64_t>> MMA_addrMap{
-        {"config", {global_space.get(), 0x200100ULL, 0x100ULL}},  // global bus: 256 bytes
-        {"buffer", {DMA_space.get(),    0x0ULL,      0x1000ULL}}  // DMA bus: 4KB
+        {"config", {global_space.get(), 0x1A110010ULL, 0x10ULL}},  // size = 16 bytes (4 registers * 4 bytes)
+        {"buffer", {DMA_space.get(),    0x0ULL,        0x1000ULL}}  // 4KB exclusive buffer on the DMA bus
     };
 
     mma = std::make_unique<MMA<32, 32>>("MMA", tf, MMA_addrMap);

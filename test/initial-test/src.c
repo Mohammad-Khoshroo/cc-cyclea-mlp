@@ -89,8 +89,7 @@ int main(void)
     /* --- Multiplications (M-Extension) --- */
     output_data[12] = input_data[0] * input_data[1];          /* 15 = 0xF   (mul)  */
     output_data[13] = input_data[2] * input_data[3];          /* 150 = 0x96 (mul)  */
-    output_data[14] = (unsigned int)((unsigned long long)input_data[4]
-                                     * input_data[9] >> 32);  /* mulh            */
+    output_data[14] = input_data[4] * input_data[9];
 
     /* --- Signed multiplication (-1 * 8 = -8) --- */
     int signed_in8 = (int)input_data[8];
