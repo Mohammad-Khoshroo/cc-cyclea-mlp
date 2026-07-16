@@ -34,7 +34,7 @@ class System : public sc_module {
     std::unique_ptr<sc_address_space> global_space;
     std::unique_ptr<sc_address_space> DMA_space;
 
-    std::unique_ptr<sc_bus<2, 2, 32, 32>> global_bus;
+    std::unique_ptr<sc_bus<2, 3, 32, 32>> global_bus;
     std::unique_ptr<sc_bus<1, 1, 32, 32>> DMA_bus;
 
     std::shared_ptr<Memory<32, 8>>                  memory;
@@ -99,7 +99,7 @@ void System::setup_address_spaces()
 
 void System::setup_buses(TraceManager* tf)
 {
-    global_bus = std::make_unique<sc_bus<2, 2, 32, 32>>("globalBus", tf);
+    global_bus = std::make_unique<sc_bus<2, 3, 32, 32>>("globalBus", tf);
     global_bus->clk(clk);
 
     DMA_bus = std::make_unique<sc_bus<1, 1, 32, 32>>("dmaBus", tf);
@@ -125,6 +125,7 @@ void System::setup_memory(TraceManager* tf)
     mem_wrapper = std::make_unique<memory_wrapper8to32<32>>(
         "memory_wrapper", tf, memory
     );
+    mem_wrapper->clk(clk);
 }
 
 void System::setup_iss(TraceManager* tf)
@@ -169,7 +170,8 @@ void System::connect_buses(TraceManager* tf)
     // Slaves: memory wrapper, DMA config
     global_bus->addSlave(mem_wrapper.get(), tf);
     global_bus->addSlave(dma->config.get(), tf);
-
+    global_bus->addSlave(mma->config.get(), tf);
+    
     // ---- DMA bus ----
     // Master: DMA exclusive distributor
     DMA_bus->addMaster(dma->exclusive.get(), tf);
