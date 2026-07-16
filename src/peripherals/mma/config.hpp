@@ -53,10 +53,10 @@ public:
 
         if (tf) {
             const std::string prefix = std::string(name);
-            tf->trace(_A_width, prefix + "/_A_width");
-            tf->trace(_A_length, prefix + "/_A_length");
-            tf->trace(_B_width, prefix + "/_B_width");
-            tf->trace(_B_length, prefix + "/_B_length");
+            tf->trace(_A_width, prefix + "._A_width");
+            tf->trace(_A_length, prefix + "._A_length");
+            tf->trace(_B_width, prefix + "._B_width");
+            tf->trace(_B_length, prefix + "._B_length");
         }
 
         SC_THREAD(evalConfig);

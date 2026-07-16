@@ -24,7 +24,7 @@ namespace AFTAB
 
     using addr32_t = sc_lv<32>;
     using data32_t = sc_lv<32>;
-    using data8_t  = sc_lv<8>;
+    using data8_t = sc_lv<8>;
 
     // ========================================================================
     // iss_wrapperto32 — sub-word access adapter
@@ -46,22 +46,22 @@ namespace AFTAB
     private:
         // FSM state — kept in a signal so it shows up in waveform traces.
         enum State {
-            IDLE          = 0,
-            READING_WORD  = 1,
-            WRITING_WORD  = 2,
-            SERVING_ISS   = 3,
+            IDLE = 0,
+            READING_WORD = 1,
+            WRITING_WORD = 2,
+            SERVING_ISS = 3,
         };
 
         sc_signal<sc_lv<3>> current_state;
 
         // Word cache
         data32_t word_buffer;
-        bool     buffer_valid       = false;
+        bool     buffer_valid = false;
         addr32_t buffered_word_addr = 0;
 
         // Pending ISS request
         addr32_t pending_request_addr = 0;
-        bool     pending_is_write     = false;
+        bool     pending_is_write = false;
 
         // ---- State handlers (wrapperto32.inl) ----
         void wrapper_process();
@@ -75,14 +75,14 @@ namespace AFTAB
         int       get_byte_offset(const addr32_t& byte_addr);
         data8_t   extract_byte_from_word(const data32_t& word, int byte_offset);
         data32_t  insert_byte_to_word(const data32_t& word,
-                                       const data8_t& byte_data,
-                                       int byte_offset);
+            const data8_t& byte_data,
+            int byte_offset);
 
     public:
         SC_HAS_PROCESS(iss_wrapperto32);
 
         iss_wrapperto32(sc_module_name name, TraceManager* tf,
-                        std::shared_ptr<ISS> aftab)
+            std::shared_ptr<ISS> aftab)
             : sc_master_module<32, 32>(name, tf)
         {
             // this->read.write(SC_LOGIC_0);
@@ -102,8 +102,8 @@ namespace AFTAB
 
             if (tf) {
                 const std::string prefix = std::string(name) + "_iss";
-                iss_port.trace(tf);
-                tf->trace(current_state, prefix + "/state");
+                iss_port.trace(tf, prefix);
+                tf->trace_with_group(current_state, "state",prefix);
             }
 
             iss_port.initialize();

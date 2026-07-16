@@ -49,10 +49,10 @@ public:
     {
         if (tf) {
             const std::string prefix = std::string(name);
-            tf->trace(fromAddress, prefix + "/fromAddress");
-            tf->trace(toAddress,   prefix + "/toAddress");
-            tf->trace(wordsNum,    prefix + "/wordsNum");
-            tf->trace(mode,        prefix + "/mode");
+            tf->trace(fromAddress, prefix + ".fromAddress");
+            tf->trace(toAddress,   prefix + ".toAddress");
+            tf->trace(wordsNum,    prefix + ".wordsNum");
+            tf->trace(mode,        prefix + ".mode");
         }
 
         SC_THREAD(evalConfig);

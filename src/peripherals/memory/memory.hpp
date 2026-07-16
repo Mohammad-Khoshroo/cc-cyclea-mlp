@@ -82,8 +82,7 @@ public:
         checkdumpFile();
 
         if (tf) {
-            const std::string prefix = std::string(name);
-            tf->trace(traceState, prefix + "/traceState");
+            tf->trace_with_group(traceState, "State",this->name());
         }
 
         // synchronous read

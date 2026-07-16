@@ -16,7 +16,7 @@ void sc_bus<mastersNum, slavesNum, A_WIDTH, D_WIDTH>::initialize(TraceManager* t
         requests[i] = SC_LOGIC_0;
 
         if (tf) {
-            const auto nm = std::format("{}/requests({})", this->name(), i);
+            const auto nm = std::format("{}.requests({})", this->name(), i);
             tf->trace(requests[i], nm);
         }
     }
@@ -26,9 +26,9 @@ void sc_bus<mastersNum, slavesNum, A_WIDTH, D_WIDTH>::initialize(TraceManager* t
     mappedAddr = make_max_addr();
 
     if (tf) {
-        tf->trace(is_there_request, std::format("{}/is_there_request", this->name()));
-        tf->trace(targetAddr, std::format("{}/targetAddr", this->name()));
-        tf->trace(mappedAddr, std::format("{}/mappedAddr", this->name()));
+        tf->trace_with_group(is_there_request,"is_there_request", this->name());
+        tf->trace_with_group(targetAddr,"targetAddr", this->name());
+        tf->trace_with_group(mappedAddr,"mappedAddr", this->name());
     }
 }
 

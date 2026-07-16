@@ -29,17 +29,17 @@ using namespace ccvr::report;
 template <int A_WIDTH>
 class memory_wrapper8to32 : public sc_slave_module<A_WIDTH, 32> {
 
-    using addr_t   = sc_lv<A_WIDTH>;
-    using data8_t  = sc_lv<8>;
+    using addr_t = sc_lv<A_WIDTH>;
+    using data8_t = sc_lv<8>;
     using data32_t = sc_lv<32>;
 
 private:
 
     enum State {
-        IDLE          = 0,
+        IDLE = 0,
         READING_BYTES = 1,
         WRITING_BYTES = 2,
-        DONE          = 3,
+        DONE = 3,
     };
 
     // FSM state — kept in a signal so it shows up in waveform traces.
@@ -53,8 +53,8 @@ private:
     data32_t word_buffer;
     sc_signal<data32_t> trace_word_buffer;
     sc_signal<int>      trace_byte_counter;
-    
-    int      byte_counter      = 0;
+
+    int      byte_counter = 0;
     bool     is_read_operation = false;
 
     // ---- FSM handlers (memory_wrapper.inl) ----
@@ -73,7 +73,7 @@ public:
 
     SC_HAS_PROCESS(memory_wrapper8to32);
     memory_wrapper8to32(sc_module_name name, TraceManager* tf,
-                        std::shared_ptr<sc_slave_module<A_WIDTH, 8>> memory_8bit)
+        std::shared_ptr<sc_slave_module<A_WIDTH, 8>> memory_8bit)
         : sc_slave_module<A_WIDTH, 32>(name, tf)
     {
         // Share the AddressMap with the inner 8-bit memory.
@@ -97,9 +97,9 @@ public:
         // Tracing
         if (tf) {
             const std::string prefix = std::string(name) + "_memory";
-            tf->trace(current_state, prefix + "/state");
-            tf->trace(trace_word_buffer,   prefix + "/word_buffer");
-            tf->trace(trace_byte_counter,  prefix + "/byte_counter");
+            tf->trace(current_state, prefix + ".state");
+            tf->trace(trace_word_buffer, prefix + ".word_buffer");
+            tf->trace(trace_byte_counter, prefix + ".byte_counter");
         }
 
         SC_THREAD(memory_wrapper_process);

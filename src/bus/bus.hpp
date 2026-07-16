@@ -80,7 +80,7 @@ public:
     void addMaster(sc_master_module<A_WIDTH, D_WIDTH>* master, TraceManager* tf);
 
     SC_HAS_PROCESS(sc_bus);
-    sc_bus(sc_module_name name, TraceManager* tf)
+    sc_bus(sc_module_name name, TraceManager* tf , JsonTrace* jt=nullptr)
         : sc_bus_identifier(), sc_module(name)
     {
         initialize(tf);

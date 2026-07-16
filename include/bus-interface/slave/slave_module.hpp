@@ -31,14 +31,13 @@ public:
 private:
     void setup_tracing(TraceManager* tf, sc_module_name name) {
         if (tf) {
-            std::string prefix = std::string(name);
-            tf->trace(this->address, prefix + "/address");
-            tf->trace(this->input, prefix + "/input");
-            tf->trace(this->out, prefix + "/out");
-            tf->trace(this->read, prefix + "/read");
-            tf->trace(this->write, prefix + "/write");
-            tf->trace(this->chipSelect, prefix + "/chipSelect");
-            tf->trace(this->ready, prefix + "/ready");
+            tf->trace_with_group(this->address,"address",name);
+            tf->trace_with_group(this->input,"input",name);
+            tf->trace_with_group(this->out,"out",name);
+            tf->trace_with_group(this->read,"read",name);
+            tf->trace_with_group(this->write,"write",name);
+            tf->trace_with_group(this->chipSelect,"chipSelect",name);
+            tf->trace_with_group(this->ready,"ready",name);
         }
     }
 protected:

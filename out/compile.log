@@ -9,3 +9,38 @@ src/core/AFTAB/_morph.hpp: In member function ‘void AFTAB::ISS::MORPH_ECALL_I(
 src/core/AFTAB/_morph.hpp:1162:42: warning: unused parameter ‘Instruction’ [-Wunused-parameter]
  1162 |         void ISS::MORPH_ECALL_I(data32_t Instruction) {
       |                                 ~~~~~~~~~^~~~~~~~~~~
+system.hpp: In member function ‘void System::setup_buses(cc_vrwrapper::trace::TraceManager*, cc_vrwrapper::trace::JsonTrace*)’:
+system.hpp:108:55: warning: unused parameter ‘jt’ [-Wunused-parameter]
+  108 | void System::setup_buses(TraceManager* tf, JsonTrace* jt)
+      |                                            ~~~~~~~~~~~^~
+system.hpp: In member function ‘void System::setup_memory(cc_vrwrapper::trace::TraceManager*, cc_vrwrapper::trace::JsonTrace*)’:
+system.hpp:117:56: warning: unused parameter ‘jt’ [-Wunused-parameter]
+  117 | void System::setup_memory(TraceManager* tf, JsonTrace* jt)
+      |                                             ~~~~~~~~~~~^~
+system.hpp: In member function ‘void System::setup_iss(cc_vrwrapper::trace::TraceManager*, cc_vrwrapper::trace::JsonTrace*)’:
+system.hpp:138:53: warning: unused parameter ‘jt’ [-Wunused-parameter]
+  138 | void System::setup_iss(TraceManager* tf, JsonTrace* jt)
+      |                                          ~~~~~~~~~~~^~
+system.hpp: In member function ‘void System::setup_dma(cc_vrwrapper::trace::TraceManager*, cc_vrwrapper::trace::JsonTrace*)’:
+system.hpp:153:53: warning: unused parameter ‘jt’ [-Wunused-parameter]
+  153 | void System::setup_dma(TraceManager* tf, JsonTrace* jt)
+      |                                          ~~~~~~~~~~~^~
+system.hpp: In member function ‘void System::setup_mma(cc_vrwrapper::trace::TraceManager*, cc_vrwrapper::trace::JsonTrace*)’:
+system.hpp:164:53: warning: unused parameter ‘jt’ [-Wunused-parameter]
+  164 | void System::setup_mma(TraceManager* tf, JsonTrace* jt)
+      |                                          ~~~~~~~~~~~^~
+system.hpp: In member function ‘void System::connect_buses(cc_vrwrapper::trace::TraceManager*, cc_vrwrapper::trace::JsonTrace*)’:
+system.hpp:176:57: warning: unused parameter ‘jt’ [-Wunused-parameter]
+  176 | void System::connect_buses(TraceManager* tf, JsonTrace* jt)
+      |                                              ~~~~~~~~~~~^~
+In file included from system.hpp:13:
+src/bus/bus.hpp: In instantiation of ‘sc_bus<mastersNum, slavesNum, A_WIDTH, D_WIDTH>::sc_bus(sc_core::sc_module_name, cc_vrwrapper::trace::TraceManager*, cc_vrwrapper::trace::JsonTrace*) [with int mastersNum = 2; int slavesNum = 3; int A_WIDTH = 32; int D_WIDTH = 32]’:
+/usr/include/c++/13/bits/unique_ptr.h:1070:30:   required from ‘std::__detail::__unique_ptr_t<_Tp> std::make_unique(_Args&& ...) [with _Tp = sc_bus<2, 3, 32, 32>; _Args = {const char (&)[10], cc_vrwrapper::trace::TraceManager*&}; __detail::__unique_ptr_t<_Tp> = __detail::__unique_ptr_t<sc_bus<2, 3, 32, 32> >]’
+system.hpp:110:56:   required from here
+src/bus/bus.hpp:83:63: warning: unused parameter ‘jt’ [-Wunused-parameter]
+   83 |     sc_bus(sc_module_name name, TraceManager* tf , JsonTrace* jt=nullptr)
+      |                                                    ~~~~~~~~~~~^~~~~~~~~~
+src/bus/bus.hpp: In instantiation of ‘sc_bus<mastersNum, slavesNum, A_WIDTH, D_WIDTH>::sc_bus(sc_core::sc_module_name, cc_vrwrapper::trace::TraceManager*, cc_vrwrapper::trace::JsonTrace*) [with int mastersNum = 1; int slavesNum = 1; int A_WIDTH = 32; int D_WIDTH = 32]’:
+/usr/include/c++/13/bits/unique_ptr.h:1070:30:   required from ‘std::__detail::__unique_ptr_t<_Tp> std::make_unique(_Args&& ...) [with _Tp = sc_bus<1, 1, 32, 32>; _Args = {const char (&)[13], cc_vrwrapper::trace::TraceManager*&}; __detail::__unique_ptr_t<_Tp> = __detail::__unique_ptr_t<sc_bus<1, 1, 32, 32> >]’
+system.hpp:113:53:   required from here
+src/bus/bus.hpp:83:63: warning: unused parameter ‘jt’ [-Wunused-parameter]

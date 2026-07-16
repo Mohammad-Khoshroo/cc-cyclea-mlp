@@ -34,12 +34,12 @@ protected:
     {
         if (!tf) return;
         
-        tf->trace(this->address, "address");
-        tf->trace(this->input,   "input");
-        tf->trace(this->out,     "out");
-        tf->trace(this->read,    "read");
-        tf->trace(this->write,   "write");
-        tf->trace(this->ready,   "ready");
+        tf->trace_with_group(this->address, "address", name);
+        tf->trace_with_group(this->input,   "input", name);
+        tf->trace_with_group(this->out,     "out", name);
+        tf->trace_with_group(this->read,    "read", name);
+        tf->trace_with_group(this->write,   "write", name);
+        tf->trace_with_group(this->ready,   "ready", name);
 
     }
 };

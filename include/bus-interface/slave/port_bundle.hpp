@@ -50,18 +50,18 @@ struct sc_slave_portBundle {
         chipSelect = SC_LOGIC_0;
     }
 
-
-    void trace(TraceManager* tf) {
+    void trace(TraceManager* tf, std::string bus_ref_name) {
         
         if (!tf) return;
-
-        tf->trace(this->address, "address");
-        tf->trace(this->input, "input");
-        tf->trace(this->out, "out");
-        tf->trace(this->read, "read");
-        tf->trace(this->write, "write");
-        tf->trace(this->ready, "ready");
-        tf->trace(this->chipSelect,"chipselect");
+        {
+            tf->trace_with_group(this->address,"address",bus_ref_name);
+            tf->trace_with_group(this->input,"input",bus_ref_name);
+            tf->trace_with_group(this->out,"out",bus_ref_name);
+            tf->trace_with_group(this->read,"read",bus_ref_name);
+            tf->trace_with_group(this->write,"write",bus_ref_name);
+            tf->trace_with_group(this->chipSelect,"chipSelect",bus_ref_name);
+            tf->trace_with_group(this->ready,"ready",bus_ref_name);
+        }
     }
 
 };

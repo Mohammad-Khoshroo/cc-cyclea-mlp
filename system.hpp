@@ -54,37 +54,43 @@ class System : public sc_module {
 
     void combine_interrupts();
     void setup_address_spaces();
-    void setup_buses(TraceManager* tf);
-    void setup_memory(TraceManager* tf);
-    void setup_iss(TraceManager* tf);
-    void setup_dma(TraceManager* tf);
-    void setup_mma(TraceManager* tf);
-    void connect_buses(TraceManager* tf);
+    void setup_buses(TraceManager* tf, JsonTrace* jt);
+    void setup_memory(TraceManager* tf, JsonTrace* jt);
+    void setup_iss(TraceManager* tf, JsonTrace* jt);
+    void setup_dma(TraceManager* tf, JsonTrace* jt);
+    void setup_mma(TraceManager* tf, JsonTrace* jt);
+    void connect_buses(TraceManager* tf, JsonTrace* jt);
 
 public:
     SC_HAS_PROCESS(System);
 
-    System(sc_module_name name, TraceManager* tf);
+    System(sc_module_name name, TraceManager* tf, JsonTrace* jt=nullptr);
 };
 
 
 
 
-System::System(sc_module_name name, TraceManager* tf)
+System::System(sc_module_name name, TraceManager* tf, JsonTrace* jt)
     : sc_module(name)
     , clk("clk", 5, SC_NS)
 {
-    if (tf) {
-        tf->trace(clk, std::string(name) + "/clk");
-    }
+    if (tf)
+        tf->trace(clk, "clk");
+
+    // if (jt)
+    // {
+    //     jt->set_delta_trigger(clk);
+    //     jt->trace
+    // }
+    SC_REPORT_INFO("SYSTEM", "START INSTANTIATE OF MODULES");
 
     setup_address_spaces();
-    setup_buses(tf);
-    setup_memory(tf);
-    setup_iss(tf);
-    setup_dma(tf);
-    setup_mma(tf);
-    connect_buses(tf);
+    setup_buses(tf, jt);
+    setup_memory(tf, jt);
+    setup_iss(tf, jt);
+    setup_dma(tf, jt);
+    setup_mma(tf, jt);
+    connect_buses(tf, jt);
 
     SC_METHOD(combine_interrupts);
     sensitive << dma_interrupt << mma_interrupt;
@@ -99,16 +105,16 @@ void System::setup_address_spaces()
     DMA_space = std::make_unique<sc_address_space>();
 }
 
-void System::setup_buses(TraceManager* tf)
+void System::setup_buses(TraceManager* tf, JsonTrace* jt)
 {
-    global_bus = std::make_unique<sc_bus<2, 3, 32, 32>>("globalBus", tf);
+    global_bus = std::make_unique<sc_bus<2, 3, 32, 32>>("GlobalBUS", tf);
     global_bus->clk(clk);
 
-    DMA_bus = std::make_unique<sc_bus<1, 1, 32, 32>>("dmaBus", tf);
+    DMA_bus = std::make_unique<sc_bus<1, 1, 32, 32>>("ExclusiveBUS", tf);
     DMA_bus->clk(clk);
 }
 
-void System::setup_memory(TraceManager* tf)
+void System::setup_memory(TraceManager* tf, JsonTrace* jt)
 {
     // Memory starts at 0x00000000, total size 0x2000 (8KB for instrram, dataram, and stack)
     memory = std::make_shared<Memory<32, 8>>(
@@ -123,14 +129,13 @@ void System::setup_memory(TraceManager* tf)
         std::vector<uint64_t>{}
     );
 
-
     mem_wrapper = std::make_unique<memory_wrapper8to32<32>>(
         "memory_wrapper", tf, memory
     );
     mem_wrapper->clk(clk);
 }
 
-void System::setup_iss(TraceManager* tf)
+void System::setup_iss(TraceManager* tf, JsonTrace* jt)
 {
     iss = std::make_shared<AFTAB::ISS>("cpu", tf);
     iss->reservedInterruptSignals(reservedInterruptSignals_combined);
@@ -145,7 +150,7 @@ void System::setup_iss(TraceManager* tf)
 
 }
 
-void System::setup_dma(TraceManager* tf)
+void System::setup_dma(TraceManager* tf, JsonTrace* jt)
 {
     std::map<std::string, std::tuple<sc_address_space*, uint64_t, uint64_t>> DMA_addrMap{
         {"config", {global_space.get(), 0x200000ULL, 0x100ULL}}   // size = 256 bytes
@@ -156,7 +161,7 @@ void System::setup_dma(TraceManager* tf)
     dma->interrupt(dma_interrupt);
 }
 
-void System::setup_mma(TraceManager* tf)
+void System::setup_mma(TraceManager* tf, JsonTrace* jt)
 {
     std::map<std::string, std::tuple<sc_address_space*, uint64_t, uint64_t>> MMA_addrMap{
         {"config", {global_space.get(), 0x200100ULL, 0x100ULL}},  // global bus: 256 bytes
@@ -168,7 +173,7 @@ void System::setup_mma(TraceManager* tf)
     mma->interrupt(mma_interrupt);
 }
 
-void System::connect_buses(TraceManager* tf)
+void System::connect_buses(TraceManager* tf, JsonTrace* jt)
 {
     // ---- Global bus ----
     // Masters: ISS wrapper, DMA global distributor
@@ -179,7 +184,7 @@ void System::connect_buses(TraceManager* tf)
     global_bus->addSlave(mem_wrapper.get(), tf);
     global_bus->addSlave(dma->config.get(), tf);
     global_bus->addSlave(mma->config.get(), tf);
-    
+
     // ---- DMA bus ----
     // Master: DMA exclusive distributor
     DMA_bus->addMaster(dma->exclusive.get(), tf);
