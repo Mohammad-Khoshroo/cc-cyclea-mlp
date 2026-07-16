@@ -1,0 +1,848 @@
+
+        SystemC 3.0.1-Accellera --- Jun 12 2026 09:59:43
+        Copyright (c) 1996-2024 by all Contributors,
+        ALL RIGHTS RESERVED
+[INFO] TB: ======================================== @ 0 s (tb.cpp:36) in process: sc_main [extern]
+[INFO] TB:   AFTAB System Simulation Starting       @ 0 s (tb.cpp:37) in process: sc_main [extern]
+[INFO] TB: ======================================== @ 0 s (tb.cpp:38) in process: sc_main [extern]
+[INFO] tracing timescale unit set: 10 ps (out/wave.vcd) @ 0 s (/mnt/d/MCI/cc-x86-pentium-pro/systemc-3.0.1/src/sysc/tracing/sc_trace_file_base.cpp:206) in process: sc_main [extern]
+[INFO] Memory: Memory last size used: 624 (capacity=8192) @ 0 s (src/peripherals/memory/io.inl:119) in process: sc_main [extern]
+[INFO] Memory: readCSV done — 624 entries loaded @ 0 s (src/peripherals/memory/io.inl:56) in process: sc_main [extern]
+[WARNING] Memory: CSV does not match memory capacity (expected=8192, found=624) @ 0 s (src/peripherals/memory/io.inl:60) in process: sc_main [extern]
+[INFO] Memory-Wrapper: wrapper instantiated @ 0 s (src/peripherals/memory/wrapper.hpp:108) in process: tb.dut.memory_wrapper.memory_wrapper_process [unknown]
+[INFO] ISS-Wrapper: wrapper instantiated @ 0 s (src/core/AFTAB/wrapper.hpp:114) in process: tb.dut.wrapper.wrapper_process [unknown]
+[INFO] sc_bus#0: Master 'tb.dut.wrapper' connected to slot 0 @ 0 s (src/bus/api.inl:72) in process: sc_main [extern]
+[INFO] sc_bus#0: Master 'tb.dut.dma.dma_global' connected to slot 1 @ 0 s (src/bus/api.inl:72) in process: sc_main [extern]
+[INFO] sc_bus#0: Slave 'tb.dut.memory_wrapper' connected to slot 0 (range=[0x0 - 0x1fff]) @ 0 s (src/bus/api.inl:39) in process: sc_main [extern]
+[INFO] sc_bus#0: Slave 'tb.dut.dma.dma_config' connected to slot 1 (range=[0x200000 - 0x2000ff]) @ 0 s (src/bus/api.inl:39) in process: sc_main [extern]
+[INFO] sc_bus#0: Slave 'tb.dut.addAcc.addAcc_config' connected to slot 2 (range=[0x200100 - 0x2001ff]) @ 0 s (src/bus/api.inl:39) in process: sc_main [extern]
+[INFO] sc_bus#1: Master 'tb.dut.dma.dma_exclusive' connected to slot 0 @ 0 s (src/bus/api.inl:72) in process: sc_main [extern]
+[INFO] sc_bus#1: Slave 'tb.dut.addAcc.addAcc_buffer' connected to slot 0 (range=[0x0 - 0xfff]) @ 0 s (src/bus/api.inl:39) in process: sc_main [extern]
+[WARNING] vector contains 4-value logic:  @ 0 s (/mnt/d/MCI/cc-x86-pentium-pro/systemc-3.0.1/src/sysc/datatypes/bit/sc_proxy.h:1468) in process: tb.dut.memory_wrapper.memory_wrapper_process [THREAD]
+[WARNING] vector contains 4-value logic:  @ 0 s (/mnt/d/MCI/cc-x86-pentium-pro/systemc-3.0.1/src/sysc/datatypes/bit/sc_proxy.h:1468) in process: tb.dut.wrapper.wrapper_process [THREAD]
+                                             
+                                             ### PC = 0 Cycle : 0 & Time: 0###
+
+[INFO] sc_bus#0: Master 0 requesting (read=true, write=false) @ 15 ns (src/bus/bus.inl:57) in process: tb.dut.globalBus.checkRequest [THREAD]
+[INFO] sc_bus#0: Request received @ 15 ns (src/bus/bus.inl:66) in process: tb.dut.globalBus.checkRequest [THREAD]
+[INFO] sc_bus#0: Master 0 successfully fetched and granted (next priority queue rotated) @ 20 ns (src/bus/fetch.inl:51) in process: tb.dut.globalBus.arbiter [THREAD]
+[INFO] sc_bus#0: Decoding master 0 target address: 0x0 @ 20 ns (src/bus/fetch.inl:67) in process: tb.dut.globalBus.arbiter [THREAD]
+[INFO] sc_bus#0: Slave 0 selected and successfully fetched — local offset: 0x0 (global: 0x0) @ 20 ns (src/bus/fetch.inl:89) in process: tb.dut.globalBus.arbiter [THREAD]
+[INFO] sc_bus#0: Phase 1 (M to S): master 0 → slave 0 | addr=0x0 | data=0xXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX @ 20 ns (src/bus/bus.inl:111) in process: tb.dut.globalBus.arbiter [THREAD]
+[INFO] sc_bus#0: Phase 2 (S to M): slave 0 → master 0 | data=0x00000000000000000000000010010011 @ 80 ns (src/bus/bus.inl:131) in process: tb.dut.globalBus.arbiter [THREAD]
+[INFO] sc_bus#0: Transaction completed @ 85 ns (src/bus/bus.inl:136) in process: tb.dut.globalBus.arbiter [THREAD]
+
+
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 24
+                                             ### PC = 0 Cycle : 24 & Time: 120###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 25 ###
+                                             ### PC = 0 Cycle : 25 & Time: 125###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 35
+                                             ### PC = 0 Cycle : 35 & Time: 175###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 36 ###
+                                             ### PC = 0 Cycle : 36 & Time: 180###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 46
+                                             ### PC = 0 Cycle : 46 & Time: 230###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 47 ###
+                                             ### PC = 0 Cycle : 47 & Time: 235###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 57
+                                             ### PC = 0 Cycle : 57 & Time: 285###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 58 ###
+                                             ### PC = 0 Cycle : 58 & Time: 290###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 68
+                                             ### PC = 0 Cycle : 68 & Time: 340###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 69 ###
+                                             ### PC = 0 Cycle : 69 & Time: 345###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 79
+                                             ### PC = 0 Cycle : 79 & Time: 395###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 80 ###
+                                             ### PC = 0 Cycle : 80 & Time: 400###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 90
+                                             ### PC = 0 Cycle : 90 & Time: 450###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 91 ###
+                                             ### PC = 0 Cycle : 91 & Time: 455###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 101
+                                             ### PC = 0 Cycle : 101 & Time: 505###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 102 ###
+                                             ### PC = 0 Cycle : 102 & Time: 510###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 112
+                                             ### PC = 0 Cycle : 112 & Time: 560###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 113 ###
+                                             ### PC = 0 Cycle : 113 & Time: 565###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 123
+                                             ### PC = 0 Cycle : 123 & Time: 615###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 124 ###
+                                             ### PC = 0 Cycle : 124 & Time: 620###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 134
+                                             ### PC = 0 Cycle : 134 & Time: 670###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 135 ###
+                                             ### PC = 0 Cycle : 135 & Time: 675###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 145
+                                             ### PC = 0 Cycle : 145 & Time: 725###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 146 ###
+                                             ### PC = 0 Cycle : 146 & Time: 730###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 156
+                                             ### PC = 0 Cycle : 156 & Time: 780###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 157 ###
+                                             ### PC = 0 Cycle : 157 & Time: 785###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 167
+                                             ### PC = 0 Cycle : 167 & Time: 835###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 168 ###
+                                             ### PC = 0 Cycle : 168 & Time: 840###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 178
+                                             ### PC = 0 Cycle : 178 & Time: 890###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 179 ###
+                                             ### PC = 0 Cycle : 179 & Time: 895###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 189
+                                             ### PC = 0 Cycle : 189 & Time: 945###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 190 ###
+                                             ### PC = 0 Cycle : 190 & Time: 950###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 200
+                                             ### PC = 0 Cycle : 200 & Time: 1000###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 201 ###
+                                             ### PC = 0 Cycle : 201 & Time: 1005###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 211
+                                             ### PC = 0 Cycle : 211 & Time: 1055###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 212 ###
+                                             ### PC = 0 Cycle : 212 & Time: 1060###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 222
+                                             ### PC = 0 Cycle : 222 & Time: 1110###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 223 ###
+                                             ### PC = 0 Cycle : 223 & Time: 1115###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 233
+                                             ### PC = 0 Cycle : 233 & Time: 1165###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 234 ###
+                                             ### PC = 0 Cycle : 234 & Time: 1170###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 244
+                                             ### PC = 0 Cycle : 244 & Time: 1220###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 245 ###
+                                             ### PC = 0 Cycle : 245 & Time: 1225###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 255
+                                             ### PC = 0 Cycle : 255 & Time: 1275###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 256 ###
+                                             ### PC = 0 Cycle : 256 & Time: 1280###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 266
+                                             ### PC = 0 Cycle : 266 & Time: 1330###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 267 ###
+                                             ### PC = 0 Cycle : 267 & Time: 1335###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 277
+                                             ### PC = 0 Cycle : 277 & Time: 1385###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 278 ###
+                                             ### PC = 0 Cycle : 278 & Time: 1390###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 288
+                                             ### PC = 0 Cycle : 288 & Time: 1440###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 289 ###
+                                             ### PC = 0 Cycle : 289 & Time: 1445###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 299
+                                             ### PC = 0 Cycle : 299 & Time: 1495###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 300 ###
+                                             ### PC = 0 Cycle : 300 & Time: 1500###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 310
+                                             ### PC = 0 Cycle : 310 & Time: 1550###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 311 ###
+                                             ### PC = 0 Cycle : 311 & Time: 1555###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 321
+                                             ### PC = 0 Cycle : 321 & Time: 1605###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 322 ###
+                                             ### PC = 0 Cycle : 322 & Time: 1610###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 332
+                                             ### PC = 0 Cycle : 332 & Time: 1660###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 333 ###
+                                             ### PC = 0 Cycle : 333 & Time: 1665###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 343
+                                             ### PC = 0 Cycle : 343 & Time: 1715###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 344 ###
+                                             ### PC = 0 Cycle : 344 & Time: 1720###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 354
+                                             ### PC = 0 Cycle : 354 & Time: 1770###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 355 ###
+                                             ### PC = 0 Cycle : 355 & Time: 1775###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 365
+                                             ### PC = 0 Cycle : 365 & Time: 1825###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 366 ###
+                                             ### PC = 0 Cycle : 366 & Time: 1830###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 376
+                                             ### PC = 0 Cycle : 376 & Time: 1880###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 377 ###
+                                             ### PC = 0 Cycle : 377 & Time: 1885###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 387
+                                             ### PC = 0 Cycle : 387 & Time: 1935###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 388 ###
+                                             ### PC = 0 Cycle : 388 & Time: 1940###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 398
+                                             ### PC = 0 Cycle : 398 & Time: 1990###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 399 ###
+                                             ### PC = 0 Cycle : 399 & Time: 1995###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 409
+                                             ### PC = 0 Cycle : 409 & Time: 2045###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 410 ###
+                                             ### PC = 0 Cycle : 410 & Time: 2050###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 420
+                                             ### PC = 0 Cycle : 420 & Time: 2100###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 421 ###
+                                             ### PC = 0 Cycle : 421 & Time: 2105###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 431
+                                             ### PC = 0 Cycle : 431 & Time: 2155###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 432 ###
+                                             ### PC = 0 Cycle : 432 & Time: 2160###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 442
+                                             ### PC = 0 Cycle : 442 & Time: 2210###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 443 ###
+                                             ### PC = 0 Cycle : 443 & Time: 2215###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 453
+                                             ### PC = 0 Cycle : 453 & Time: 2265###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 454 ###
+                                             ### PC = 0 Cycle : 454 & Time: 2270###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 464
+                                             ### PC = 0 Cycle : 464 & Time: 2320###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 465 ###
+                                             ### PC = 0 Cycle : 465 & Time: 2325###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 475
+                                             ### PC = 0 Cycle : 475 & Time: 2375###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 476 ###
+                                             ### PC = 0 Cycle : 476 & Time: 2380###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 486
+                                             ### PC = 0 Cycle : 486 & Time: 2430###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 487 ###
+                                             ### PC = 0 Cycle : 487 & Time: 2435###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 497
+                                             ### PC = 0 Cycle : 497 & Time: 2485###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 498 ###
+                                             ### PC = 0 Cycle : 498 & Time: 2490###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 508
+                                             ### PC = 0 Cycle : 508 & Time: 2540###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 509 ###
+                                             ### PC = 0 Cycle : 509 & Time: 2545###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 519
+                                             ### PC = 0 Cycle : 519 & Time: 2595###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 520 ###
+                                             ### PC = 0 Cycle : 520 & Time: 2600###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 530
+                                             ### PC = 0 Cycle : 530 & Time: 2650###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 531 ###
+                                             ### PC = 0 Cycle : 531 & Time: 2655###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 541
+                                             ### PC = 0 Cycle : 541 & Time: 2705###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 542 ###
+                                             ### PC = 0 Cycle : 542 & Time: 2710###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 552
+                                             ### PC = 0 Cycle : 552 & Time: 2760###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 553 ###
+                                             ### PC = 0 Cycle : 553 & Time: 2765###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 563
+                                             ### PC = 0 Cycle : 563 & Time: 2815###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 564 ###
+                                             ### PC = 0 Cycle : 564 & Time: 2820###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 574
+                                             ### PC = 0 Cycle : 574 & Time: 2870###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 575 ###
+                                             ### PC = 0 Cycle : 575 & Time: 2875###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 585
+                                             ### PC = 0 Cycle : 585 & Time: 2925###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 586 ###
+                                             ### PC = 0 Cycle : 586 & Time: 2930###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 596
+                                             ### PC = 0 Cycle : 596 & Time: 2980###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 597 ###
+                                             ### PC = 0 Cycle : 597 & Time: 2985###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 607
+                                             ### PC = 0 Cycle : 607 & Time: 3035###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 608 ###
+                                             ### PC = 0 Cycle : 608 & Time: 3040###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 618
+                                             ### PC = 0 Cycle : 618 & Time: 3090###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 619 ###
+                                             ### PC = 0 Cycle : 619 & Time: 3095###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 629
+                                             ### PC = 0 Cycle : 629 & Time: 3145###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 630 ###
+                                             ### PC = 0 Cycle : 630 & Time: 3150###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 640
+                                             ### PC = 0 Cycle : 640 & Time: 3200###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 641 ###
+                                             ### PC = 0 Cycle : 641 & Time: 3205###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 651
+                                             ### PC = 0 Cycle : 651 & Time: 3255###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 652 ###
+                                             ### PC = 0 Cycle : 652 & Time: 3260###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 662
+                                             ### PC = 0 Cycle : 662 & Time: 3310###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 663 ###
+                                             ### PC = 0 Cycle : 663 & Time: 3315###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 673
+                                             ### PC = 0 Cycle : 673 & Time: 3365###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 674 ###
+                                             ### PC = 0 Cycle : 674 & Time: 3370###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 684
+                                             ### PC = 0 Cycle : 684 & Time: 3420###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 685 ###
+                                             ### PC = 0 Cycle : 685 & Time: 3425###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 695
+                                             ### PC = 0 Cycle : 695 & Time: 3475###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 696 ###
+                                             ### PC = 0 Cycle : 696 & Time: 3480###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 706
+                                             ### PC = 0 Cycle : 706 & Time: 3530###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 707 ###
+                                             ### PC = 0 Cycle : 707 & Time: 3535###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 717
+                                             ### PC = 0 Cycle : 717 & Time: 3585###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 718 ###
+                                             ### PC = 0 Cycle : 718 & Time: 3590###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 728
+                                             ### PC = 0 Cycle : 728 & Time: 3640###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 729 ###
+                                             ### PC = 0 Cycle : 729 & Time: 3645###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 739
+                                             ### PC = 0 Cycle : 739 & Time: 3695###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 740 ###
+                                             ### PC = 0 Cycle : 740 & Time: 3700###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 750
+                                             ### PC = 0 Cycle : 750 & Time: 3750###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 751 ###
+                                             ### PC = 0 Cycle : 751 & Time: 3755###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 761
+                                             ### PC = 0 Cycle : 761 & Time: 3805###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 762 ###
+                                             ### PC = 0 Cycle : 762 & Time: 3810###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 772
+                                             ### PC = 0 Cycle : 772 & Time: 3860###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 773 ###
+                                             ### PC = 0 Cycle : 773 & Time: 3865###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 783
+                                             ### PC = 0 Cycle : 783 & Time: 3915###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 784 ###
+                                             ### PC = 0 Cycle : 784 & Time: 3920###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 794
+                                             ### PC = 0 Cycle : 794 & Time: 3970###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 795 ###
+                                             ### PC = 0 Cycle : 795 & Time: 3975###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 805
+                                             ### PC = 0 Cycle : 805 & Time: 4025###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 806 ###
+                                             ### PC = 0 Cycle : 806 & Time: 4030###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 816
+                                             ### PC = 0 Cycle : 816 & Time: 4080###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 817 ###
+                                             ### PC = 0 Cycle : 817 & Time: 4085###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 827
+                                             ### PC = 0 Cycle : 827 & Time: 4135###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 828 ###
+                                             ### PC = 0 Cycle : 828 & Time: 4140###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 838
+                                             ### PC = 0 Cycle : 838 & Time: 4190###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 839 ###
+                                             ### PC = 0 Cycle : 839 & Time: 4195###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 849
+                                             ### PC = 0 Cycle : 849 & Time: 4245###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 850 ###
+                                             ### PC = 0 Cycle : 850 & Time: 4250###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 860
+                                             ### PC = 0 Cycle : 860 & Time: 4300###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 861 ###
+                                             ### PC = 0 Cycle : 861 & Time: 4305###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 871
+                                             ### PC = 0 Cycle : 871 & Time: 4355###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 872 ###
+                                             ### PC = 0 Cycle : 872 & Time: 4360###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 882
+                                             ### PC = 0 Cycle : 882 & Time: 4410###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 883 ###
+                                             ### PC = 0 Cycle : 883 & Time: 4415###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 893
+                                             ### PC = 0 Cycle : 893 & Time: 4465###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 894 ###
+                                             ### PC = 0 Cycle : 894 & Time: 4470###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 904
+                                             ### PC = 0 Cycle : 904 & Time: 4520###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 905 ###
+                                             ### PC = 0 Cycle : 905 & Time: 4525###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 915
+                                             ### PC = 0 Cycle : 915 & Time: 4575###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 916 ###
+                                             ### PC = 0 Cycle : 916 & Time: 4580###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 926
+                                             ### PC = 0 Cycle : 926 & Time: 4630###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 927 ###
+                                             ### PC = 0 Cycle : 927 & Time: 4635###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 937
+                                             ### PC = 0 Cycle : 937 & Time: 4685###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 938 ###
+                                             ### PC = 0 Cycle : 938 & Time: 4690###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 948
+                                             ### PC = 0 Cycle : 948 & Time: 4740###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 949 ###
+                                             ### PC = 0 Cycle : 949 & Time: 4745###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 959
+                                             ### PC = 0 Cycle : 959 & Time: 4795###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 960 ###
+                                             ### PC = 0 Cycle : 960 & Time: 4800###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 970
+                                             ### PC = 0 Cycle : 970 & Time: 4850###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 971 ###
+                                             ### PC = 0 Cycle : 971 & Time: 4855###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 981
+                                             ### PC = 0 Cycle : 981 & Time: 4905###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 982 ###
+                                             ### PC = 0 Cycle : 982 & Time: 4910###
+Mem. Read Addr:0
+Inst Not Found
+
+	Instruction: 10010011100100111001001110010011			Instruction Started at cycle: 992
+                                             ### PC = 0 Cycle : 992 & Time: 4960###
+					*** Exception  is being handled * **
+------------------------------------------------------------------------------------------------------------------------
+                             ### Exception Handling finished at cycle: 993 ###
+                                             ### PC = 0 Cycle : 993 & Time: 4965###
+[INFO] TB: ======================================== @ 5 us (tb.cpp:62) in process: thread:0xe03717de50f430b4 [extern]
+[INFO] TB:   Simulation End                         @ 5 us (tb.cpp:63) in process: thread:0xe03717de50f430b4 [extern]
+[INFO] TB: ======================================== @ 5 us (tb.cpp:64) in process: thread:0xe03717de50f430b4 [extern]
+========================================
+Report Statistics
+========================================
+  INFO    : 26
+  WARNING : 3
+  ERROR   : 0
+  FATAL   : 0
+  TOTAL   : 29
+========================================
