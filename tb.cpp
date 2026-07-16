@@ -50,7 +50,7 @@ public:
         tf_->set_top_scope("tb");
 
         
-        jt_ = tr::create_json_trace("out/wave");
+        jt_ = tr::create_json_trace("out/wave.json");
 
         
         dut_ = std::make_shared<System>("dut", tf_.get(), jt_.get());
@@ -77,7 +77,7 @@ int sc_main(int argc, char* argv[])
     
     Testbench tb("tb");
     
-    sc_start(5000, SC_NS);
+    sc_start(50000, SC_NS);
     
     return 0;
 }
