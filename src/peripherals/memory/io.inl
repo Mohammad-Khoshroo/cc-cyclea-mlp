@@ -30,7 +30,7 @@ void Memory<A_WIDTH, D_WIDTH>::readCSV(csv::CSVReader& fileStream, bool fullMemo
             continue;
         }
 
-        const uint64_t addr = sc_cast<uint64_t>(addr_str, "address", 16);
+        const uint64_t addr = string_cast<uint64_t>(addr_str, "address", 16);
 
         if (addr >= this->memory->size()) {
             SC_REPORT_WARNING("Memory",
@@ -46,7 +46,7 @@ void Memory<A_WIDTH, D_WIDTH>::readCSV(csv::CSVReader& fileStream, bool fullMemo
                 "Data field is empty in CSV — filling with default X");
             val = data_t(defaultData.c_str());
         } else {
-            val = sc_cast<data_t>(data_str, "data", 2);
+            val = sc_cast<data_t>(data_str, "data", 16);
         }
 
         regFile[addr] = val;
@@ -108,10 +108,7 @@ void Memory<A_WIDTH, D_WIDTH>::checkFile()
     std::string line;
     uint64_t memLastSizeUsed = 0;
 
-    // Skip header
-    std::getline(iFile, line);
-
-    // Count data lines (skip blank and comment lines)
+    std::getline(iFile, line);  // skip header
     while (std::getline(iFile, line)) {
         if (!line.empty() && line[0] != '/') {
             ++memLastSizeUsed;
@@ -120,9 +117,16 @@ void Memory<A_WIDTH, D_WIDTH>::checkFile()
     iFile.close();
 
     SC_REPORT_INFO("Memory",
-        std::format("Memory last size used: {}", memLastSizeUsed).c_str());
+        std::format("Memory last size used: {} (capacity={})",
+                    memLastSizeUsed, this->memory->size()).c_str());
 
-    regFile.resize(memLastSizeUsed);
+    regFile.resize(this->memory->size());
+
+    if (memLastSizeUsed > this->memory->size()) {
+        SC_REPORT_WARNING("Memory",
+            std::format("CSV has {} rows but memory capacity is {} — extra rows will be ignored",
+                        memLastSizeUsed, this->memory->size()).c_str());
+    }
 }
 
 // ============================================================================

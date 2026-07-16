@@ -25,29 +25,40 @@ public:
     sc_in<data_t> input;
     sc_out<data_t> out;
     sc_out<sc_logic> ready;
-    
+
     std::shared_ptr<AddressMap> memory;
 
+private:
+    void setup_tracing(TraceManager* tf, sc_module_name name) {
+        if (tf) {
+            std::string prefix = std::string(name);
+            tf->trace(this->address, prefix + "/address");
+            tf->trace(this->input, prefix + "/input");
+            tf->trace(this->out, prefix + "/out");
+            tf->trace(this->read, prefix + "/read");
+            tf->trace(this->write, prefix + "/write");
+            tf->trace(this->chipSelect, prefix + "/chipSelect");
+            tf->trace(this->ready, prefix + "/ready");
+        }
+    }
 protected:
 
+
+    // Normal constructor — allocates its own AddressMap
     sc_slave_module(sc_module_name name, TraceManager* tf,
         sc_address_space* space, uint64_t startAddress, uint64_t memorySize)
         : sc_module(name) {
-
         memory = std::make_shared<AddressMap>(startAddress, memorySize, space);
-
-        if (!tf) return;
-
-        tf->trace(this->address, "address");
-        tf->trace(this->input, "input");
-        tf->trace(this->out, "out");
-        tf->trace(this->read, "read");
-        tf->trace(this->write, "write");
-        tf->trace(this->ready, "ready");
-        tf->trace(this->chipSelect,"chipselect");
+        setup_tracing(tf, name);
     }
 
-    virtual ~sc_slave_module() { delete memory; }
+    // Wrapper constructor — no AddressMap (wrapper sets memory = inner->memory)
+    sc_slave_module(sc_module_name name, TraceManager* tf)
+        : sc_module(name), memory(nullptr) {
+        setup_tracing(tf, name);
+    }
+
+    virtual ~sc_slave_module() {}
 
 };
 #endif // SLAVE_MODULE_HPP

@@ -85,8 +85,8 @@ namespace AFTAB
                         std::shared_ptr<ISS> aftab)
             : sc_master_module<32, 32>(name, tf)
         {
-            this->read.write(SC_LOGIC_0);
-            this->write.write(SC_LOGIC_0);
+            // this->read.write(SC_LOGIC_0);
+            // this->write.write(SC_LOGIC_0);
 
             // Bind the 8-bit ISS master port bundle
             iss_port.bind(

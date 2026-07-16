@@ -47,6 +47,10 @@ void memory_wrapper8to32<A_WIDTH>::handle_idle_state()
         base_address      = get_word_aligned_address(this->address.read());
         byte_counter      = 0;
         word_buffer       = 0xFFFFFFFF;
+
+        trace_byte_counter.write(byte_counter);
+        trace_word_buffer.write(word_buffer);
+        
         is_read_operation = (this->read.read() == SC_LOGIC_1);
 
         current_state = static_cast<int>(is_read_operation
@@ -80,6 +84,8 @@ void memory_wrapper8to32<A_WIDTH>::handle_reading_bytes_state()
         const data8_t byte_data = memory_port.out.read();
         insert_byte_to_word(byte_data, byte_counter);
         ++byte_counter;
+        trace_byte_counter.write(byte_counter);
+        trace_word_buffer.write(word_buffer);
     }
 
     // De-assert control signals
@@ -112,6 +118,9 @@ void memory_wrapper8to32<A_WIDTH>::handle_writing_bytes_state()
         while (memory_port.ready.read() != SC_LOGIC_1);
 
         ++byte_counter;
+
+        trace_byte_counter.write(byte_counter);
+        trace_word_buffer.write(word_buffer);
     }
 
     memory_port.chipSelect = SC_LOGIC_0;
@@ -148,7 +157,8 @@ void memory_wrapper8to32<A_WIDTH>::handle_done_state()
 // ============================================================================
 
 template <int A_WIDTH>
-addr_t memory_wrapper8to32<A_WIDTH>::get_word_aligned_address(const addr_t& byte_addr)
+typename memory_wrapper8to32<A_WIDTH>::addr_t 
+memory_wrapper8to32<A_WIDTH>::get_word_aligned_address(const addr_t& byte_addr)
 {
     addr_t aligned = byte_addr;
     aligned[1] = SC_LOGIC_0;
@@ -167,7 +177,8 @@ void memory_wrapper8to32<A_WIDTH>::insert_byte_to_word(
 }
 
 template <int A_WIDTH>
-data8_t memory_wrapper8to32<A_WIDTH>::extract_byte_from_word(int byte_offset)
+typename memory_wrapper8to32<A_WIDTH>::data8_t 
+memory_wrapper8to32<A_WIDTH>::extract_byte_from_word(int byte_offset)
 {
     data8_t byte_data;
     const int start_bit = byte_offset * 8;

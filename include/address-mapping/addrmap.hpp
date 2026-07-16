@@ -21,6 +21,7 @@ struct AllocationInfo {
     uint16_t moduleID;
     std::string moduleName;
 
+    AllocationInfo() = default;
     AllocationInfo(uint64_t start, uint64_t sz, uint16_t id, const std::string& name)
         : startAddr(start),
         size(sz),

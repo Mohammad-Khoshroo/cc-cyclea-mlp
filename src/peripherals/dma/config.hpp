@@ -7,6 +7,7 @@
 #include <format>
 
 #include "include/bus-interface/slave/slave_module.hpp"
+#include "sync.hpp"
 #include "libs/cc-vrapi/cc_vrapi.hpp"
 
 using namespace sc_dt;
@@ -25,8 +26,8 @@ private:
     void evalConfig();
 
 protected:
-
-    sc_in<sc_logic>  is_transfer_done;
+    // ✅ sync reference — this was missing!
+    DMA_sync& sync_;
 
     sc_out<data_t>   wordsNum;
     sc_out<addr_t>   fromAddress;
@@ -38,39 +39,41 @@ protected:
 public:
     SC_HAS_PROCESS(DMA_configUnit);
 
+    // ✅ Constructor now takes DMA_sync& as last parameter
     DMA_configUnit(sc_module_name name, TraceManager* tf,
-        sc_address_space* space,
-        uint64_t startAddress, uint64_t memorySize)
+                   sc_address_space* space,
+                   uint64_t startAddress, uint64_t memorySize,
+                   DMA_sync& sync)
         : sc_slave_module<A_WIDTH, D_WIDTH>(name, tf, space, startAddress, memorySize)
+        , sync_(sync)
     {
         if (tf) {
             const std::string prefix = std::string(name);
             tf->trace(fromAddress, prefix + "/fromAddress");
-            tf->trace(toAddress, prefix + "/toAddress");
-            tf->trace(wordsNum, prefix + "/wordsNum");
-            tf->trace(mode, prefix + "/mode");
+            tf->trace(toAddress,   prefix + "/toAddress");
+            tf->trace(wordsNum,    prefix + "/wordsNum");
+            tf->trace(mode,        prefix + "/mode");
         }
 
         SC_THREAD(evalConfig);
-        sensitive << this->clk.pos();
-    };
+        this->sensitive << this->clk.pos();
+    }
 };
 
-
-
 // ============================================================================
+// 
 // Address map:
-//   WRITE 0: wordsNum        READ 4: is_transfer_done
+//   WRITE 0: wordsNum        READ 4: transfer_done (status)
 //   WRITE 1: fromAddress
 //   WRITE 2: toAddress
 //   WRITE 3: mode (1=config_done, 2=Ld, 3=St)
-
+//
 // Mode writes fire events:
 //   mode == 1 → sync_.config_done_ev.notify()
 //   mode == 2 → sync_.start_transfer_ev.notify()
 //   mode == 3 → sync_.start_transfer_ev.notify()
-
 // ============================================================================
+
 template<int A_WIDTH, int D_WIDTH>
 void DMA_configUnit<A_WIDTH, D_WIDTH>::evalConfig()
 {
@@ -139,6 +142,5 @@ void DMA_configUnit<A_WIDTH, D_WIDTH>::evalConfig()
         wait(this->clk.posedge_event());
     }
 }
-
 
 #endif // DMA_CONFIG_HPP

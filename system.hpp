@@ -115,7 +115,7 @@ void System::setup_memory(TraceManager* tf)
         global_space.get(),
         0x00000000ULL,
         0x2000ULL,
-        std::string("data/input.csv"),
+        std::string("data/initial-test.csv"),
         true,
         std::string(""),
         std::vector<uint64_t>{}

@@ -51,6 +51,9 @@ private:
     // Working registers
     addr_t   base_address;
     data32_t word_buffer;
+    sc_signal<data32_t> trace_word_buffer;
+    sc_signal<int>      trace_byte_counter;
+    
     int      byte_counter      = 0;
     bool     is_read_operation = false;
 
@@ -95,8 +98,8 @@ public:
         if (tf) {
             const std::string prefix = std::string(name) + "_memory";
             tf->trace(current_state, prefix + "/state");
-            tf->trace(word_buffer,   prefix + "/word_buffer");
-            tf->trace(byte_counter,  prefix + "/byte_counter");
+            tf->trace(trace_word_buffer,   prefix + "/word_buffer");
+            tf->trace(trace_byte_counter,  prefix + "/byte_counter");
         }
 
         SC_THREAD(memory_wrapper_process);

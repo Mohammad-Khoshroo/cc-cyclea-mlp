@@ -42,10 +42,11 @@ public:
 
 
     SC_HAS_PROCESS(MMA);
+
     MMA(sc_module_name name,
         TraceManager* tf,
         const std::map<std::string,
-        std::tuple<sc_address_space*, uint64_t, uint64_t>>&addrMaps);
+        std::tuple<sc_address_space*, uint64_t, uint64_t>>&addrMaps)
     : sc_module(name)
     {
         const std::string prefix = std::string(name);
@@ -73,7 +74,7 @@ public:
             SC_REPORT_FATAL("MMA", "Missing address map for 'config'");
 
 
-        auto it = addrMaps.find("buffer");
+        it = addrMaps.find("buffer");
         if (it != addrMaps.end())
         {
             buffer = std::make_unique<MMA_bufferUnit<A_WIDTH, D_WIDTH>>(

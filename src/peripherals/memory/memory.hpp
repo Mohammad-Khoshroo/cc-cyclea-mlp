@@ -70,9 +70,9 @@ public:
         std::string dumpPath = "",
         std::vector<uint64_t> dumpTimes = {})
         :sc_slave_module<A_WIDTH, D_WIDTH>(name, tf, space, startAddress, memorySize)
+        , _dumpTimes(std::move(dumpTimes))
         , _memPath(std::move(memPath))
         , _dumpPath(std::move(dumpPath))
-        , _dumpTimes(std::move(dumpTimes))
     {
         checkFile();
 
@@ -88,14 +88,14 @@ public:
 
         // synchronous read
         SC_THREAD(evalRead);
-        sensitive << this->clk.pos();
+        this->sensitive << this->clk.pos();
 
         // synchronous write
         SC_THREAD(evalWrite);
-        sensitive << this->clk.pos();
+        this->sensitive << this->clk.pos();
 
         SC_THREAD(evalReady);
-        sensitive << this->clk.pos();
+        this->sensitive << this->clk.pos();
     }
 
     ~Memory()

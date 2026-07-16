@@ -46,12 +46,10 @@ public:
         sc_address_space* space,
         uint64_t startAddress,
         uint64_t memorySize,
-        MMA_sync& sync) : sc_slave_module<A_WIDTH, D_WIDTH>(name, tf, space, startAddress, memorySize) {
-
-        _A_width = 0;
-        _A_length = 0;
-        _B_width = 0;
-        _B_length = 0;
+        MMA_sync& sync) :
+        sc_slave_module<A_WIDTH, D_WIDTH>(name, tf, space, startAddress, memorySize)
+        , sync_(sync)
+    {
 
         if (tf) {
             const std::string prefix = std::string(name);
@@ -65,6 +63,16 @@ public:
         this->sensitive << this->clk.pos();
 
     }
+
+    void start_of_simulation() override {
+        _A_width.write(0);
+        _A_length.write(0);
+        _B_width.write(0);
+        _B_length.write(0);
+
+    }
 };
+
+#include "config.inl"
 
 #endif //MMA_CONFIG_HPP

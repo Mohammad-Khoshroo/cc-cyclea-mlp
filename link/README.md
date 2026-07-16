@@ -20,7 +20,7 @@ riscv32-unknown-elf-objdump -d test/test-name/src.elf > test/test-name/src.s
 ```
 # converts an elf file to an srecord file
 ``` bash
-riscv32-unknown-elf-objcopy -O srec test/test-name/src.elf data/src.srec
+riscv32-unknown-elf-objcopy -O srec test/test-name/src.elf test/test-name/src.srec
 ```
 
 # use vrsrec-mem to generate memory

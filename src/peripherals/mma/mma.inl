@@ -3,7 +3,8 @@
 
 #include "mma.hpp"
 
-void evalResult()
+template <int A_WIDTH, int D_WIDTH>
+void MMA<A_WIDTH, D_WIDTH>::evalResult()
 {
     while (true)
     {
@@ -22,11 +23,11 @@ void evalResult()
         interrupt = SC_LOGIC_1;
 
         wait();
-
     }
-};
+}
 
-inline void multiplyMatrices()
+template <int A_WIDTH, int D_WIDTH>
+inline void MMA<A_WIDTH, D_WIDTH>::multiplyMatrices()
 {
     const auto [A_width, A_length] = buffer->A->shape();
     const auto [B_width, B_length] = buffer->B->shape();
@@ -34,27 +35,24 @@ inline void multiplyMatrices()
 
     const std::vector<float> A_vec = buffer->A->data();
     const std::vector<float> B_T_vec = buffer->B->transpose().data();
-    B_T.print();
 
     std::vector<float> C_vec(C_width * C_length);
 
+    const size_t commonDim = static_cast<size_t>(A_length);
 
-    int commonDim = A_length;
-
-    for (int row = 0; row < A_width; row++)
-        for (int column = 0; column < B_length; column++)
-        {
+    for (size_t row = 0; row < static_cast<size_t>(A_width); row++) {
+        for (size_t column = 0; column < static_cast<size_t>(B_length); column++) {
             float result = 0;
-            for (int index = 0; index < commonDim; index++)
-            {
-                result += A_vec[row * commonDim + index] * B_T_vec[column * commonDim + index];
+            for (size_t index = 0; index < commonDim; index++) {
+                result += A_vec[row * commonDim + index] *
+                    B_T_vec[column * commonDim + index];
                 wait(clk.posedge_event()); // Assume this operation consume one clk cycle
             }
-            C_vec[row * B_length + column] = result;
+            C_vec[row * static_cast<size_t>(B_length) + column] = result;
         }
+    }
 
     buffer->C->setIndices(C_vec.data());
 }
-
 
 #endif // MMA_INL

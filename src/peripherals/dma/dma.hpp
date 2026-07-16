@@ -105,8 +105,6 @@ public:
             (prefix + "_exclusive").c_str(), tf);
         exclusive->clk(this->clk);
 
-        initialize();
-
         SC_THREAD(evalTransfer);
         sensitive << clk.pos();
     }

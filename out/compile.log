@@ -1,0 +1,18 @@
+In file included from src/core/AFTAB/wrapper.hpp:13,
+                 from system.hpp:15,
+                 from tb.cpp:5:
+src/core/AFTAB/_morph.hpp: In member function ‘void AFTAB::ISS::MORPH_MRET_I(AFTAB::data32_t)’:
+src/core/AFTAB/_morph.hpp:1136:41: warning: unused parameter ‘Instruction’ [-Wunused-parameter]
+ 1136 |         void ISS::MORPH_MRET_I(data32_t Instruction) {
+      |                                ~~~~~~~~~^~~~~~~~~~~
+src/core/AFTAB/_morph.hpp: In member function ‘void AFTAB::ISS::MORPH_ECALL_I(AFTAB::data32_t)’:
+src/core/AFTAB/_morph.hpp:1162:42: warning: unused parameter ‘Instruction’ [-Wunused-parameter]
+ 1162 |         void ISS::MORPH_ECALL_I(data32_t Instruction) {
+      |                                 ~~~~~~~~~^~~~~~~~~~~
+tb.cpp: In function ‘int sc_main(int, char**)’:
+tb.cpp:112:17: warning: unused parameter ‘argc’ [-Wunused-parameter]
+  112 | int sc_main(int argc, char* argv[])
+      |             ~~~~^~~~
+tb.cpp:112:29: warning: unused parameter ‘argv’ [-Wunused-parameter]
+  112 | int sc_main(int argc, char* argv[])
+      |                       ~~~~~~^~~~~~

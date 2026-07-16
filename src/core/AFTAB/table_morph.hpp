@@ -224,29 +224,6 @@ cout << "sign extension result: " << result << endl;\
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 #define Readdata_16(M,Y)\
 sc_lv<20> num = PrefixAddr();\
 dataA_8b = Read1Byte(M.to_uint() + (num).to_uint());\
@@ -257,15 +234,17 @@ cout<<"data is: "<< Y <<endl;\
 cout<<"address is: "<< M <<endl;\
 
 
-#define ReadReg_8(M,Y)        /* 1 means 1 byte fetch */                \
+/* 1 means 1 byte fetch */
+#define ReadReg_8(M,Y)\
 Y = Read1Byte(R_MMAP(M));\
-//cout << "reg data is: " << Y << endl\
+cout << "reg data is: " << Y << endl;\
+
 #define Readdata_8(M,Y)\
 sc_lv<20> num = PrefixAddr();\
 Y = Read1Byte(M.to_uint() + (num).to_uint());\
-//cout<<"prefix is:"<<num<<endl;\
-//cout<<"addr full is: "<<M.to_uint() + (num).to_uint()<<endl;\
-//cout<<"data is: "<< Y <<endl;\
+cout<<"prefix is:"<<num<<endl;\
+cout<<"addr full is: "<<M.to_uint() + (num).to_uint()<<endl;\
+cout<<"data is: "<< Y <<endl;\
 
 
 #define ReaddataOffsetbyte_8(M, adrHL,Y)\
@@ -294,7 +273,8 @@ cout << "subtraction result: " << result << endl;\
 
 #define DO_INC(op1, result)\
 result =  op1.to_int() + 1;\
-//cout << "inc result: " << result << endl;\
+cout << "inc result: " << result << endl;
+
 #define DO_DEC(op1, result)\
 result =  op1.to_int() - 1;\
 cout << "dec result: " << result << endl;\
@@ -537,7 +517,7 @@ else if (Byte2 == 0xFC) {\
 
 
 
-	inline bool fillZ(int result_9b)
+		inline bool fillZ(int result_9b)
 	{
 		bool out;
 		if ((result_9b == 0))
