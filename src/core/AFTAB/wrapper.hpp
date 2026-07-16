@@ -101,7 +101,7 @@ namespace AFTAB
             aftab->clk(this->clk);
 
             if (tf) {
-                const std::string prefix = std::string(name) + "_iss";
+                const std::string prefix = std::string(name) + ".internal";
                 iss_port.trace(tf, prefix);
                 tf->trace_with_group(current_state, "state",prefix);
             }

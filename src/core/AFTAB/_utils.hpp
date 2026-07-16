@@ -73,41 +73,113 @@ namespace AFTAB {
 		}
 	}
 
-	inline data8_t ISS::Fetch1Byte() {
+	// inline data8_t ISS::Fetch1Byte() {
 
+	// 	data8_t data;
+
+	// 	while (this->ready.read() != SC_LOGIC_1) {
+	// 		this->read = SC_LOGIC_1;
+	// 		this->address = PCregister;
+	// 		wait();
+	// 	}
+
+	// 	this->read = SC_LOGIC_0;
+	// 	data = this->input.read();
+	// 	wait();
+	// 	PCregister = PCregister.to_uint() + 1;
+	// 	return data;
+	// }
+
+	// inline data8_t ISS::Fetch1Byte() {
+	// 	data8_t data;
+
+	// 	this->read.write(SC_LOGIC_1);
+	// 	this->address.write(PCregister);
+
+	// 	while (this->ready.read() != SC_LOGIC_1) {
+	// 		wait();
+	// 	}
+
+	// 	data = this->input.read();
+
+	// 	this->read.write(SC_LOGIC_0);
+
+	// 	while (this->ready.read() == SC_LOGIC_1) {
+	// 		wait();
+	// 	}
+
+	// 	PCregister = PCregister.to_uint() + 1;
+
+	// 	return data;
+	// }
+
+
+	inline data8_t ISS::Fetch1Byte() {
 		data8_t data;
 
-		while (this->ready.read() != SC_LOGIC_1) {
-			this->read = SC_LOGIC_1;
-			this->address = PCregister;
+		this->address.write(PCregister);
+		this->read.write(SC_LOGIC_1);
+
+		do {
+			wait();
+		} while (this->ready.read() != SC_LOGIC_1);
+
+		data = this->input.read();
+
+		this->read.write(SC_LOGIC_0);
+		
+		while (this->ready.read() == SC_LOGIC_1) {
 			wait();
 		}
 
-		this->read = SC_LOGIC_0;
-		data = this->input.read();
 		wait();
+
 		PCregister = PCregister.to_uint() + 1;
 		return data;
 	}
 
 	inline data8_t ISS::Read1Byte(addr32_t addr) {
-
 		data8_t data;
 
-		this->address = addr;
+		this->address.write(addr);
+		this->read.write(SC_LOGIC_1);
 
-		wait(SC_ZERO_TIME);
-		wait(SC_ZERO_TIME);
-
-		while (this->ready.read() != SC_LOGIC_1) wait();
+		do {
+			wait();
+		} while (this->ready.read() != SC_LOGIC_1);
 
 		data = this->input.read();
+
+		this->read.write(SC_LOGIC_0);
+
+		while (this->ready.read() == SC_LOGIC_1) {
+			wait();
+		}
 
 		wait();
 
 		return data;
-
 	}
+
+	// inline data8_t ISS::Read1Byte(addr32_t addr) {
+
+	// 	data8_t data;
+
+	// 	this->read.write(SC_LOGIC_1);
+	// 	this->address = addr;
+
+	// 	wait(SC_ZERO_TIME);
+	// 	wait(SC_ZERO_TIME);
+
+	// 	while (this->ready.read() != SC_LOGIC_1) wait();
+
+	// 	data = this->input.read();
+
+	// 	wait();
+
+	// 	return data;
+
+	// }
 
 	inline void ISS::Write1Byte(data8_t data2write, addr32_t addr) {
 

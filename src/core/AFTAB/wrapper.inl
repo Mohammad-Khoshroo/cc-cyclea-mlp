@@ -40,6 +40,8 @@ inline void iss_wrapperto32::wrapper_process()
 inline void iss_wrapperto32::handle_idle_state()
 {
     iss_port.ready.write(SC_LOGIC_0);
+    this->read.write(SC_LOGIC_0);
+    this->write.write(SC_LOGIC_0);
 
     if (iss_port.read.read()  == SC_LOGIC_1 ||
         iss_port.write.read() == SC_LOGIC_1)
@@ -49,6 +51,10 @@ inline void iss_wrapperto32::handle_idle_state()
 
         pending_request_addr = requested_addr;
         pending_is_write     = (iss_port.write.read() == SC_LOGIC_1);
+
+        if (!pending_is_write && (!buffer_valid || buffered_word_addr != word_addr)) {
+            buffer_valid = false; // Force cache miss on read
+        }
 
         // Cache miss: need to fetch the word from the bus first
         if (!buffer_valid || buffered_word_addr != word_addr) {
@@ -101,16 +107,16 @@ inline void iss_wrapperto32::handle_serving_iss_state()
     if (!pending_is_write) {
         // --------- READ: send byte to ISS ---------
         const data8_t byte_data = extract_byte_from_word(word_buffer, byte_offset);
+        
+        // Put data and ready on the port simultaneously
         iss_port.input.write(byte_data);
         iss_port.ready.write(SC_LOGIC_1);
 
-        // Wait one cycle so ISS can observe ready=1 and de-assert read
-        wait(this->clk.posedge_event());
-
-        // Wait until ISS de-asserts read
+        // Wait for ISS to de-assert read (it means it has consumed the data)
         do { wait(this->clk.posedge_event()); }
         while (iss_port.read.read() == SC_LOGIC_1);
 
+        // De-assert ready immediately after ISS drops read
         iss_port.ready.write(SC_LOGIC_0);
         current_state = static_cast<int>(State::IDLE);
     }
@@ -121,10 +127,7 @@ inline void iss_wrapperto32::handle_serving_iss_state()
 
         iss_port.ready.write(SC_LOGIC_1);
 
-        // Wait one cycle so ISS can observe ready=1 and de-assert write
-        wait(this->clk.posedge_event());
-
-        // Wait until ISS de-asserts write
+        // Wait for ISS to de-assert write
         do { wait(this->clk.posedge_event()); }
         while (iss_port.write.read() == SC_LOGIC_1);
 

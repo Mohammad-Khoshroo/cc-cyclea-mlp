@@ -28,7 +28,7 @@ void sc_bus<mastersNum, slavesNum, A_WIDTH, D_WIDTH>::addSlave(
         slave->chipSelect,
         slave->ready
     );
-    if (tf) { slavePortBundles[availSlaveNum].trace(tf, std::format("{}.{}",this->name(),slave->name())); }
+    if (tf) { slavePortBundles[availSlaveNum].trace(tf, std::format("{}.{}",this->basename(),slave->basename())); }
     slavePortBundles[availSlaveNum].initialize();
 
     const auto msg = std::format(
@@ -63,7 +63,7 @@ void sc_bus<mastersNum, slavesNum, A_WIDTH, D_WIDTH>::addMaster(
         master->read,
         master->ready
     );
-    if (tf) { masterPortBundles[availMastersNum].trace(tf,std::format("{}.{}",this->name(),master->name())); }
+    if (tf) { masterPortBundles[availMastersNum].trace(tf,std::format("{}.{}",this->basename(),master->basename())); }
     masterPortBundles[availMastersNum].initialize();
 
     const auto msg = std::format(

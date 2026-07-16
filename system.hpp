@@ -142,7 +142,7 @@ void System::setup_iss(TraceManager* tf, JsonTrace* jt)
     iss->interruptSignals(iss_interruptSignals);
     iss->interruptProcessing(iss_interruptProcessing);
 
-    iss_wrapper = std::make_unique<AFTAB::iss_wrapperto32>("wrapper", tf, iss);
+    iss_wrapper = std::make_unique<AFTAB::iss_wrapperto32>("iss_wrapper", tf, iss);
     iss_wrapper->clk(clk);
 
 
@@ -168,7 +168,7 @@ void System::setup_mma(TraceManager* tf, JsonTrace* jt)
         {"buffer", {DMA_space.get(),    0x0ULL,      0x1000ULL}}  // DMA bus: 4KB
     };
 
-    mma = std::make_unique<MMA<32, 32>>("addAcc", tf, MMA_addrMap);
+    mma = std::make_unique<MMA<32, 32>>("MMA", tf, MMA_addrMap);
     mma->clk(clk);
     mma->interrupt(mma_interrupt);
 }

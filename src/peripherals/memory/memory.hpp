@@ -82,7 +82,7 @@ public:
         checkdumpFile();
 
         if (tf) {
-            tf->trace_with_group(traceState, "State",this->name());
+            tf->trace_with_group(traceState, "State",this->basename());
         }
 
         // synchronous read

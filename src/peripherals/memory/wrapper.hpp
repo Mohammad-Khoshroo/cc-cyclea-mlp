@@ -96,10 +96,9 @@ public:
 
         // Tracing
         if (tf) {
-            const std::string prefix = std::string(name) + "_memory";
-            tf->trace(current_state, prefix + ".state");
-            tf->trace(trace_word_buffer, prefix + ".word_buffer");
-            tf->trace(trace_byte_counter, prefix + ".byte_counter");
+            tf->trace_with_group(current_state, "state", name);
+            tf->trace_with_group(trace_word_buffer,  "word_buffer",name);
+            tf->trace_with_group(trace_byte_counter, "byte_counter",name);
         }
 
         SC_THREAD(memory_wrapper_process);

@@ -70,7 +70,7 @@ private:
     void arbiter();
     void fetchMaster();
     void fetchSlave();
-    void initialize(TraceManager* tf);
+    void initialize(TraceManager* tf, std::string module_name);
 
 
 public:
@@ -83,7 +83,7 @@ public:
     sc_bus(sc_module_name name, TraceManager* tf , JsonTrace* jt=nullptr)
         : sc_bus_identifier(), sc_module(name)
     {
-        initialize(tf);
+        initialize(tf, std::string(name));
         myID = sc_bus_identifier::gen();
 
         SC_THREAD(checkRequest);

@@ -5,7 +5,7 @@
 
 template <int mastersNum, int slavesNum, int A_WIDTH, int D_WIDTH>
     requires (mastersNum > 0 && slavesNum > 0 && A_WIDTH > 0 && D_WIDTH > 0)
-void sc_bus<mastersNum, slavesNum, A_WIDTH, D_WIDTH>::initialize(TraceManager* tf)
+void sc_bus<mastersNum, slavesNum, A_WIDTH, D_WIDTH>::initialize(TraceManager* tf, std::string module_name)
 {
     for (int i = 0; i < slavesNum; i++) { addressMaps[i] = nullptr; }
 
@@ -16,7 +16,7 @@ void sc_bus<mastersNum, slavesNum, A_WIDTH, D_WIDTH>::initialize(TraceManager* t
         requests[i] = SC_LOGIC_0;
 
         if (tf) {
-            const auto nm = std::format("{}.requests({})", this->name(), i);
+            const auto nm = std::format("{}.requests({})", module_name, i);
             tf->trace(requests[i], nm);
         }
     }
@@ -26,9 +26,9 @@ void sc_bus<mastersNum, slavesNum, A_WIDTH, D_WIDTH>::initialize(TraceManager* t
     mappedAddr = make_max_addr();
 
     if (tf) {
-        tf->trace_with_group(is_there_request,"is_there_request", this->name());
-        tf->trace_with_group(targetAddr,"targetAddr", this->name());
-        tf->trace_with_group(mappedAddr,"mappedAddr", this->name());
+        tf->trace_with_group(is_there_request,"is_there_request", module_name);
+        tf->trace_with_group(targetAddr,"targetAddr", module_name);
+        tf->trace_with_group(mappedAddr,"mappedAddr", module_name);
     }
 }
 
@@ -129,9 +129,9 @@ void sc_bus<mastersNum, slavesNum, A_WIDTH, D_WIDTH>::arbiter()
                 slave->out.read().to_string()
             );
             SC_REPORT_INFO(log_ctx().c_str(), phase2Msg.c_str());
-
             // Wait one more clock before next arbitration cycle
             wait();
+            master->ready = SC_LOGIC_0;
 
             SC_REPORT_INFO(log_ctx().c_str(), "Transaction completed");
         }
