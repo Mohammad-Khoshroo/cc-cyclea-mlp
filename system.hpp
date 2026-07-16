@@ -49,6 +49,8 @@ class System : public sc_module {
     sc_signal<sc_logic> dma_interrupt;
     sc_signal<sc_logic> mma_interrupt;
     sc_signal<data16_t> reservedInterruptSignals_combined;
+    sc_signal<sc_lv<6>>  iss_interruptSignals;
+    sc_signal<sc_logic>  iss_interruptProcessing;
 
     void combine_interrupts();
     void setup_address_spaces();
@@ -117,7 +119,7 @@ void System::setup_memory(TraceManager* tf)
         0x2000ULL,
         std::string("data/initial-test.csv"),
         true,
-        std::string(""),
+        std::string("out/dump-mem.csv"),
         std::vector<uint64_t>{}
     );
 
@@ -132,9 +134,15 @@ void System::setup_iss(TraceManager* tf)
 {
     iss = std::make_shared<AFTAB::ISS>("cpu", tf);
     iss->reservedInterruptSignals(reservedInterruptSignals_combined);
+    iss->interruptSignals(iss_interruptSignals);
+    iss->interruptProcessing(iss_interruptProcessing);
 
     iss_wrapper = std::make_unique<AFTAB::iss_wrapperto32>("wrapper", tf, iss);
     iss_wrapper->clk(clk);
+
+
+    iss_interruptSignals.write("000000");
+
 }
 
 void System::setup_dma(TraceManager* tf)

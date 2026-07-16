@@ -101,12 +101,12 @@ public:
     ~Memory()
     {
         // Output files
-        memoryFile.open(_memPath, std::ios::out);
+        memoryFile.open(_dumpPath, std::ios::out);
         if (memoryFile.is_open())
             writeCSV(memoryFile);
         else
             SC_REPORT_FATAL("Memory",
-                std::format("Failed to open memory output file: '{}'", _memPath).c_str());
+                std::format("Failed to open memory output file: '{}'", _dumpPath).c_str());
 
         memoryFile.close();
 

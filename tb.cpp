@@ -26,9 +26,9 @@ public:
         : sc_module(name)
     {
         // ----- 1. Report handler setup -----
-        // config::set_log_file_path("out/sim.log");
+        config::set_log_file_path("out/sim.log");
         config::set_min_severity(SC_INFO);
-        config::set_log_as_json(true);
+        // config::set_log_as_json(true);
         config::set_force_no_color(false);
         config::set_capture_hierarchy(true);
         handler::init_report_handler("out/sim.log");
