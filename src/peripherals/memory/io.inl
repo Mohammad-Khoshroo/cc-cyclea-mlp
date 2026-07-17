@@ -18,14 +18,19 @@ template <int A_WIDTH, int D_WIDTH>
 void Memory<A_WIDTH, D_WIDTH>::readCSV(csv::CSVReader& fileStream, bool fullMemory)
 {
     uint64_t i = 0;
-    const std::string defaultData(D_WIDTH, 'X'); // Default value for uninitialized memory
+    const std::string defaultData(D_WIDTH, 'X');
+
+    // Track which addresses were actually touched by the CSV
+    std::vector<bool> touched;
+    if (fullMemory) {
+        touched.assign(this->memory->size(), false);
+    }
 
     data_t val;
     for (csv::CSVRow& row : fileStream)
     {
         const std::string addr_str(row["address"].get_sv());
 
-        // Skip comment lines
         if (!addr_str.empty() && addr_str[0] == '/') {
             continue;
         }
@@ -50,18 +55,27 @@ void Memory<A_WIDTH, D_WIDTH>::readCSV(csv::CSVReader& fileStream, bool fullMemo
         }
 
         regFile[addr] = val;
+        if (fullMemory) {
+            touched[addr] = true;
+        }
         ++i;
     }
 
     SC_REPORT_INFO("Memory",
         std::format("readCSV done — {} entries loaded", i).c_str());
 
-    if (fullMemory && (i != this->memory->size())) {
-        SC_REPORT_WARNING("Memory",
-            std::format("CSV does not match memory capacity "
-                        "(expected={}, found={})", this->memory->size(), i).c_str());
-        for (uint64_t j = i; j < this->memory->size(); ++j) {
-            regFile[j] = data_t(defaultData.c_str());
+    if (fullMemory) {
+        uint64_t unfilled = 0;
+        for (uint64_t j = 0; j < this->memory->size(); ++j) {
+            if (!touched[j]) {
+                regFile[j] = data_t(defaultData.c_str());
+                ++unfilled;
+            }
+        }
+        if (unfilled > 0) {
+            SC_REPORT_INFO("Memory",
+                std::format("Filled {} uninitialized locations with default X "
+                            "(memory size={})", unfilled, this->memory->size()).c_str());
         }
     }
 }

@@ -46,12 +46,16 @@ void memory_wrapper8to32<A_WIDTH>::handle_idle_state()
     {
         base_address      = get_word_aligned_address(this->address.read());
         byte_counter      = 0;
-        word_buffer       = 0xFFFFFFFF;
+        is_read_operation = (this->read.read() == SC_LOGIC_1);
+
+        if (is_read_operation) {
+            word_buffer = 0xFFFFFFFF;  // neutral init for reads
+        } else {
+            word_buffer = this->input.read();
+        }
 
         trace_byte_counter.write(byte_counter);
         trace_word_buffer.write(word_buffer);
-        
-        is_read_operation = (this->read.read() == SC_LOGIC_1);
 
         current_state = static_cast<int>(is_read_operation
                                           ? State::READING_BYTES

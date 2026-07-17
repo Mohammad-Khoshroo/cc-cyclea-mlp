@@ -1057,21 +1057,25 @@ namespace AFTAB {
 
 	inline void ISS::MORPH_JAL_J(data32_t Instruction)
 	{
-		cout << "					*** instruction JAL is executing ***" << endl;
-		cout << "------------------------------------------------------------------------------------------------------------------------" << endl;
+		sc_lv<21> imm20 = (Instruction[31], Instruction.range(19, 12),
+			Instruction[20], Instruction.range(30, 21),
+			sc_lv<1>("0"));
 
-		sc_lv<21> imm20 = (Instruction[31], Instruction.range(19, 12), Instruction[20], Instruction.range(30, 21), sc_lv<1>("0"));
+		// Sign-extend 21-bit immediate to 32-bit
+		uint32_t imm_u = imm20.to_uint();
+		int32_t imm_s = (imm_u & 0x100000u)
+			? (int32_t)(imm_u | 0xFFE00000u)
+			: (int32_t)imm_u;
+
 		int Rd = Instruction(11, 7).to_uint();
-		cout << " imm is: " << imm20.to_int() << endl;
-
+		cout << " imm is: " << imm_s << endl;
 
 		data32_t PC4 = PCregister.to_uint() + 4;
 		WaitForCycles(Timing::WR_RegFILE);
 		WriteReg_32(Rd, PC4);
 
-		PCregister = PCregister.to_uint() + imm20.to_int();
-		cout << "PC for JAL =" << PCregister.to_uint() << endl; //**//
-
+		PCregister = (uint32_t)PCregister.to_uint() + (uint32_t)imm_s;
+		cout << "PC for JAL = " << PCregister.to_uint() << endl;
 	}
 
 	inline void ISS::MORPH_JALR_J(data32_t Instruction)

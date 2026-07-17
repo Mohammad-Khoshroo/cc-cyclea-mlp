@@ -2,12 +2,12 @@ In file included from src/core/AFTAB/wrapper.hpp:13,
                  from system.hpp:16,
                  from tb.cpp:8:
 src/core/AFTAB/_morph.hpp: In member function ‘void AFTAB::ISS::MORPH_MRET_I(AFTAB::data32_t)’:
-src/core/AFTAB/_morph.hpp:1136:41: warning: unused parameter ‘Instruction’ [-Wunused-parameter]
- 1136 |         void ISS::MORPH_MRET_I(data32_t Instruction) {
+src/core/AFTAB/_morph.hpp:1140:41: warning: unused parameter ‘Instruction’ [-Wunused-parameter]
+ 1140 |         void ISS::MORPH_MRET_I(data32_t Instruction) {
       |                                ~~~~~~~~~^~~~~~~~~~~
 src/core/AFTAB/_morph.hpp: In member function ‘void AFTAB::ISS::MORPH_ECALL_I(AFTAB::data32_t)’:
-src/core/AFTAB/_morph.hpp:1162:42: warning: unused parameter ‘Instruction’ [-Wunused-parameter]
- 1162 |         void ISS::MORPH_ECALL_I(data32_t Instruction) {
+src/core/AFTAB/_morph.hpp:1166:42: warning: unused parameter ‘Instruction’ [-Wunused-parameter]
+ 1166 |         void ISS::MORPH_ECALL_I(data32_t Instruction) {
       |                                 ~~~~~~~~~^~~~~~~~~~~
 system.hpp: In member function ‘void System::setup_buses(cc_vrwrapper::trace::TraceManager*, cc_vrwrapper::trace::JsonTrace*)’:
 system.hpp:109:55: warning: unused parameter ‘jt’ [-Wunused-parameter]
