@@ -146,9 +146,6 @@ void System::setup_iss(TraceManager* tf, JsonTrace* jt)
     iss_wrapper = std::make_unique<AFTAB::iss_wrapperto32>("iss_wrapper", tf, iss);
     iss_wrapper->clk(clk);
 
-
-    iss_interruptSignals.write("000000");
-
 }
 
 void System::setup_dma(TraceManager* tf, JsonTrace* jt)
@@ -198,10 +195,14 @@ void System::connect_buses(TraceManager* tf, JsonTrace* jt)
 
 void System::combine_interrupts()
 {
-    sc_lv<16> temp = "0000000000000000";
-    temp[0] = dma_interrupt.read();
-    temp[1] = mma_interrupt.read();
-    reservedInterruptSignals_combined.write(temp);
+    sc_lv<6> standard_ints = "000000";
+
+    standard_ints[5] = dma_interrupt.read();     
+    standard_ints[1] = mma_interrupt.read(); 
+    
+    iss_interruptSignals.write(standard_ints);
+
+    reservedInterruptSignals_combined.write("0000000000000000");
 }
 
 
