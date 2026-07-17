@@ -19,7 +19,7 @@ inline void MMA_bufferUnit<A_WIDTH, D_WIDTH>::loadMatrix(Matrix<float>& M, uint6
 
             do { wait(this->clk.posedge_event()); }
             while ((this->chipSelect.read() != SC_LOGIC_1) ||
-                   (this->read.read()       != SC_LOGIC_1));
+            (this->write.read()      != SC_LOGIC_1));
 
             const uint64_t localAddr = this->address.read().to_uint64();
 
@@ -122,7 +122,7 @@ void MMA_bufferUnit<A_WIDTH, D_WIDTH>::evalStore()
 
                 do { wait(); }
                 while ((this->chipSelect.read() != SC_LOGIC_1) ||
-                       (this->write.read()      != SC_LOGIC_1));
+                       (this->read.read()      != SC_LOGIC_1));
 
                 const uint64_t localAddr = this->address.read().to_uint64();
 

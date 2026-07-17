@@ -85,7 +85,7 @@ void DMA_configUnit<A_WIDTH, D_WIDTH>::evalConfig()
         do { wait(this->clk.posedge_event()); }
         while (this->chipSelect.read() != SC_LOGIC_1);
 
-        const uint64_t localAddress = this->address.read().to_uint64();
+        const uint64_t localAddress = this->address.read().to_uint64() / 4;
 
         if (this->write.read() == SC_LOGIC_1)
         {

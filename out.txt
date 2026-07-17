@@ -1,0 +1,118 @@
+ ============================================================================
+ src/peripherals/dma/config.hpp  —  FIX: word-offset address decoding
+ ============================================================================
+ 
+ در evalConfig()، این خط:
+ 
+     const uint64_t localAddress = this->address.read().to_uint64();
+ 
+ باید بشه:
+ 
+     const uint64_t localAddress = this->address.read().to_uint64() / 4;
+ 
+توضیح: bus یک byte offset به slave می‌دهد (0, 4, 8, 12).
+با تقسیم بر 4، word offset (0, 1, 2, 3) به‌دست می‌آید که با case‌های موجود match می‌شود.
+
+
+ ============================================================================
+ src/peripherals/mma/config.inl  —  FIX: word-offset address decoding
+ ============================================================================
+ 
+ در evalConfig()، این خط:
+ 
+     const uint64_t localAddress = this->address.read().to_uint64();
+ 
+ باید بشه:
+ 
+     const uint64_t localAddress = this->address.read().to_uint64() / 4;
+ 
+
+ ============================================================================
+ src/peripherals/mma/buffer.inl  —  FIX: swap read/write conditions
+ ============================================================================
+ 
+ 1) در loadMatrix()، این بخش:
+ 
+     do { wait(this->clk.posedge_event()); }
+     while ((this->chipSelect.read() != SC_LOGIC_1) ||
+            (this->read.read()       != SC_LOGIC_1));
+ 
+ باید بشه:
+ 
+     do { wait(this->clk.posedge_event()); }
+     while ((this->chipSelect.read() != SC_LOGIC_1) ||
+            (this->write.read()      != SC_LOGIC_1));
+ 
+توضیح: loadMatrix داده را از DMA دریافت می‌کند (write به slave).
+قبلاً اشتباهاً read را چک می‌کرد.
+
+ -----------------------------------------------------------------------
+
+ 2) در evalStore()، این بخش:
+ 
+     do { wait(); }
+     while ((this->chipSelect.read() != SC_LOGIC_1) ||
+            (this->write.read()      != SC_LOGIC_1));
+ 
+ باید بشه:
+ 
+     do { wait(); }
+     while ((this->chipSelect.read() != SC_LOGIC_1) ||
+            (this->read.read()       != SC_LOGIC_1));
+ 
+توضیح: evalStore داده‌ی C را به DMA می‌فرستد (read از slave).
+قبلاً اشتباهاً write را چک می‌کرد.
+
+
+ ============================================================================
+ src/core/AFTAB/interrupt_aftab.hpp  —  FIX: map DMA→MEI, MMA→MSI
+ ============================================================================
+ 
+ در pendingInterrupt()، این خط:
+ 
+     CSR[MIP].value = (reservedInterruptSignals.read(), "0000",
+         interruptSignals.read()[5], "00",
+         interruptSignals.read()[4], interruptSignals.read()[3], "00",
+         interruptSignals.read()[2], interruptSignals.read()[1], "00",
+         interruptSignals.read()[0]);
+ 
+ باید بشه:
+ 
+     // Map DMA (reservedSignals[0]) → MEI (bit 11)
+     // Map MMA (reservedSignals[1]) → MSI (bit 3)
+     sc_lv<32> newMIP = 0;
+     newMIP[11] = reservedInterruptSignals.read()[0];   // DMA  → MEI
+     newMIP[3]  = reservedInterruptSignals.read()[1];   // MMA  → MSI
+     newMIP[7]  = interruptSignals.read()[3];            // MTI
+     newMIP[0]  = interruptSignals.read()[0];            // USI
+     // (add other interrupt sources as needed)
+     CSR[MIP].value = newMIP;
+ 
+توضیح: قبلاً DMA و MMA در bits 31:16 (reserved) قرار می‌گرفتند که با MIE
+متفاوت بود. حالا DMA در MEI (bit 11) و MMA در MSI (bit 3) قرار می‌گیرند
+که با استاندارد RISC-V و C کد شما هم‌خوانی دارد.
+
+همچنین در pendingInterrupt()، این else-if آخر:
+ 
+     else if (((CSR[MIP].value.range(31, 16) & CSR[MIE].value.range(31, 16)).to_uint() > 0)
+         && (CSR[MSTATUS].value[3] == "1"))
+     {
+         interruptRaise = SC_LOGIC_1;
+         IntrType = MACHINE_EXT;
+     }
+ 
+ می‌تواند حذف شود (چون دیگر reserved bits استفاده نمی‌شوند) یا باقی بماند
+ (برای آینده، اگر interrupt‌های بیشتری اضافه شود).
+
+
+ ============================================================================
+ خلاصه تغییرات
+ ============================================================================
+ 
+ | فایل                          | تغییر                                      |
+ |-------------------------------|--------------------------------------------|
+ | dma/config.hpp                | localAddress /= 4  (byte→word offset)     |
+ | mma/config.inl                | localAddress /= 4  (byte→word offset)     |
+ | mma/buffer.inl (loadMatrix)   | read → write  (DMA writes to buffer)       |
+ | mma/buffer.inl (evalStore)    | write → read  (DMA reads from buffer)      |
+ | interrupt_aftab.hpp           | DMA→MIP[11] (MEI), MMA→MIP[3] (MSI)       |

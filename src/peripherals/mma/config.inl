@@ -22,7 +22,7 @@ void MMA_configUnit<A_WIDTH, D_WIDTH>::evalConfig()
             is_done_bits = "0000";
         }
 
-        const uint64_t localAddress = this->address.read().to_uint64();
+        const uint64_t localAddress = this->address.read().to_uint64() / 4;
 
         if ((this->write.read() == SC_LOGIC_1) &&
             (this->read.read() == SC_LOGIC_1))
