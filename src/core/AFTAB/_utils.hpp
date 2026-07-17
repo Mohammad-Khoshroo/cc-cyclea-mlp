@@ -5,6 +5,10 @@
 
 namespace AFTAB {
 
+	inline int32_t sign_extend(uint32_t value, int bits) {
+		uint32_t mask = 1u << (bits - 1);
+		return (int32_t)((value ^ mask) - mask);
+	}
 	void ISS::Decode_Dispatch() {
 
 		InstructionSignature Instr_info;
