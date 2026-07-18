@@ -78,7 +78,7 @@ int sc_main(int argc, char* argv[])
     
     Testbench tb("tb");
     
-    sc_start(300000, SC_NS);
+    sc_start(61000, SC_NS);
     
     return 0;
 }

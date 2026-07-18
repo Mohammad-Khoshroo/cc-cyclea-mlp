@@ -64,13 +64,20 @@ namespace AFTAB {
 
 				ExecuteInstruction(InstType, Inst);
 
-				if ((Inst.range(6, 0).to_uint() != 0x63) &&
-					(Inst.range(6, 0).to_uint() != 0x6F) &&
-					(Inst.range(6, 0).to_uint() != 0x67)
-					//&& (Inst.range(6, 0).to_uint() != 0x73)
+				// MRET = 0x30200073
+				// Check: opcode=0x73 AND funct3=0 AND rs1=0 AND rd=0 AND csr=0x302
+				bool is_mret = (Inst.range(6, 0).to_uint() == 0x73) &&    // SYSTEM
+					(Inst.range(14, 12).to_uint() == 0) &&      // funct3 = 0
+					(Inst.range(19, 15).to_uint() == 0) &&      // rs1 = 0
+					(Inst.range(11, 7).to_uint() == 0) &&       // rd = 0
+					(Inst.range(31, 20).to_uint() == 0x302);    // MRET encoding
+
+				if ((Inst.range(6, 0).to_uint() != 0x63) &&   // B-type
+					(Inst.range(6, 0).to_uint() != 0x6F) &&   // JAL
+					(Inst.range(6, 0).to_uint() != 0x67) &&   // JALR
+					!is_mret                                   // MRET only
 					)
 					PCregister = PCregister.to_uint() + 4;
-
 
 				cout << "                             ### Inst finished at cycle: " <<
 					sc_time_stamp().to_double() / 5 / 1000 << " ###" << endl;
