@@ -3,6 +3,20 @@
  *
  * Simplest DMA + MMA test (1 neuron, 1 layer, soft-float).
  *
+ * 🔧 FIX: DMA macro order corrected to match DMA config switch cases.
+ *
+ * DMA config register layout (from DMA_configUnit::evalConfig):
+ *   case 0: wordsNum      → offset 0
+ *   case 1: fromAddress   → offset 4
+ *   case 2: toAddress     → offset 8
+ *   case 3: mode          → offset 12
+ *
+ * MMA config register layout (from MMA_configUnit::evalConfig):
+ *   case 0: _A_width      → offset 0
+ *   case 1: _A_length     → offset 4
+ *   case 2: _B_width      → offset 8
+ *   case 3: _B_length     → offset 12
+ *
  * Network:
  *   input  = [1.0, 2.0, 3.0]   (3 elements, stored as A matrix 1×3)
  *   weight = [1.0, 2.0, 3.0]   (3 elements, stored as B matrix 3×1)
@@ -18,16 +32,11 @@
  *   word 3,4,5 : matrix B (3×1, row-major)  = weight
  *   word 6     : matrix C (1×1)             = result
  *
- * Addressing convention:
- *   - DMA_SRC: byte address (for global/memory bus, e.g. 0x1000)
- *   - DMA_DST: word address (for exclusive/MMA bus, e.g. 0, 3, 6)
- *   - MMA config registers: byte offset from 0x1A110010
- *
  * Expected final result at memory 0x1018:
  *   float 14.0 = 0x41600000 = bytes [0x00, 0x00, 0x60, 0x41]
  */
 
-#include <cstdint>
+#include <stdint.h>
 
 // -------- Interrupt flags (set by ISR) --------
 volatile int dma_done = 0;
@@ -57,18 +66,24 @@ void machine_trap_handler(void) {
 }
 
 // -------- Memory-mapped DMA control (byte addresses) --------
+// 🔧 FIX: Order matches DMA_configUnit switch cases!
+//   case 0 = wordsNum    → offset 0
+//   case 1 = fromAddress → offset 4
+//   case 2 = toAddress   → offset 8
+//   case 3 = mode        → offset 12
 #define DMA_BASE        0x1A110000
-#define DMA_MODE        (*(volatile int*)(DMA_BASE + 0))   // offset 0 → word 0
-#define DMA_BLOCK_SIZE  (*(volatile int*)(DMA_BASE + 4))   // offset 4 → word 1
-#define DMA_SRC         (*(volatile int*)(DMA_BASE + 8))   // offset 8 → word 2
-#define DMA_DST         (*(volatile int*)(DMA_BASE + 12))  // offset 12 → word 3
+#define DMA_BLOCK_SIZE  (*(volatile int*)(DMA_BASE + 0))   // case 0: wordsNum
+#define DMA_SRC         (*(volatile int*)(DMA_BASE + 4))   // case 1: fromAddress
+#define DMA_DST         (*(volatile int*)(DMA_BASE + 8))   // case 2: toAddress
+#define DMA_MODE        (*(volatile int*)(DMA_BASE + 12))  // case 3: mode
 
 // -------- Memory-mapped MMA config (byte addresses) --------
+// MMA config switch: case 0=_A_width, case 1=_A_length, case 2=_B_width, case 3=_B_length
 #define MMA_BASE        0x1A110010
-#define MMA_A_WIDTH     (*(volatile int*)(MMA_BASE + 0))   // offset 0 → word 0
-#define MMA_A_LENGTH    (*(volatile int*)(MMA_BASE + 4))   // offset 4 → word 1
-#define MMA_B_WIDTH     (*(volatile int*)(MMA_BASE + 8))   // offset 8 → word 2
-#define MMA_B_LENGTH    (*(volatile int*)(MMA_BASE + 12))  // offset 12 → word 3
+#define MMA_A_WIDTH     (*(volatile int*)(MMA_BASE + 0))   // case 0: _A_width
+#define MMA_A_LENGTH    (*(volatile int*)(MMA_BASE + 4))   // case 1: _A_length
+#define MMA_B_WIDTH     (*(volatile int*)(MMA_BASE + 8))   // case 2: _B_width
+#define MMA_B_LENGTH    (*(volatile int*)(MMA_BASE + 12))  // case 3: _B_length
 
 // -------- Constants --------
 #define DATA_MEMORY_START  0x00001000   // byte address of dataram
@@ -79,11 +94,24 @@ void machine_trap_handler(void) {
 #define MMA_C_START   6    // C starts at word 6 (= A_w*A_l + B_w*B_l)
 
 // -------- DMA helpers --------
-void DMA_config(int src_byteAddr, int dst_wordAddr, int blockWords) {
-    DMA_BLOCK_SIZE = blockWords;
-    DMA_SRC        = src_byteAddr;    // byte address (global bus)
-    DMA_DST        = dst_wordAddr;    // word address (exclusive bus)
-    DMA_MODE       = 1;               // config_done
+// For Load (mode=2): memory → exclusive
+//   DMA_SRC = byte address on global bus
+//   DMA_DST = word address on exclusive bus
+void DMA_config_Load(int src_byteAddr, int dst_wordAddr, int blockWords) {
+    DMA_BLOCK_SIZE = blockWords;   // case 0
+    DMA_SRC        = src_byteAddr; // case 1 (fromAddress = global)
+    DMA_DST        = dst_wordAddr; // case 2 (toAddress   = exclusive)
+    DMA_MODE       = 1;            // case 3: config_done
+}
+
+// For Store (mode=3): exclusive → memory
+//   DMA_SRC = word address on exclusive bus
+//   DMA_DST = byte address on global bus
+void DMA_config_Store(int src_wordAddr, int dst_byteAddr, int blockWords) {
+    DMA_BLOCK_SIZE = blockWords;    // case 0
+    DMA_SRC        = src_wordAddr;  // case 1 (fromAddress = exclusive)
+    DMA_DST        = dst_byteAddr;  // case 2 (toAddress   = global)
+    DMA_MODE       = 1;             // case 3: config_done
 }
 
 void DMA_runLoad() {
@@ -115,10 +143,18 @@ void MMA_config(int Aw, int Al, int Bw, int Bl) {
 // -------- ReLU (no math lib needed) --------
 void ReLU_f(int byteAddr) {
     volatile float* p = (volatile float*)(byteAddr);
-    float v = *p;
-    *p = (v > 0.0f) ? v : 0.0f;
+    
+    union {
+        float f;
+        uint32_t i;
+    } u;
+    
+    u.f = *p;
+    
+    if ((u.i & 0x80000000) && (u.i != 0x80000000)) {
+        *p = 0.0f;
+    }
 }
-
 // -------- Main --------
 int main() {
     // --- Enable interrupts ---
@@ -150,7 +186,7 @@ int main() {
     // Source: byte address 0x1000 (in dataram)
     // Dest:   word address 0 (start of MMA buffer)
     // Words:  3
-    DMA_config(inputAddr, MMA_A_START, 3);
+    DMA_config_Load(inputAddr, MMA_A_START, 3);
     DMA_runLoad();
     waitForDMA();
 
@@ -158,7 +194,7 @@ int main() {
     // Source: byte address 0x100C
     // Dest:   word address 3 (B starts after A)
     // Words:  3
-    DMA_config(weightsAddr, MMA_B_START, 3);
+    DMA_config_Load(weightsAddr, MMA_B_START, 3);
     DMA_runLoad();
     waitForDMA();
 
@@ -173,23 +209,7 @@ int main() {
     // Source: word address 6 (C starts after A and B)
     // Dest:   byte address 0x1018 (in dataram)
     // Words:  1
-    DMA_config(MMA_C_START, outAddr, 1);
-    // NOTE: For St mode, DMA_SRC = exclusive bus addr (word), DMA_DST = global bus addr (byte)
-    // But our DMA_config sets DMA_SRC and DMA_DST the same way for both modes.
-    // The DMA transfer_from_other_to_memory uses fromAddress (exclusive) and toAddress (global).
-    // So: DMA_SRC = word addr on exclusive bus, DMA_DST = byte addr on global bus.
-    // We need to swap src/dst for St mode!
-    
-    // Actually, looking at the DMA code:
-    //   transfer_from_other_to_memory:
-    //     exclusive->address = fromAddress + offset    (exclusive bus, word addr)
-    //     global->address    = toAddress + offset * 4  (global bus, byte addr)
-    // So for St mode: DMA_SRC = exclusive word addr, DMA_DST = global byte addr.
-    // We need to call DMA_config with swapped parameters:
-    DMA_BLOCK_SIZE = 1;
-    DMA_SRC = MMA_C_START;     // exclusive bus word address
-    DMA_DST = outAddr;         // global bus byte address
-    DMA_MODE = 1;              // config_done
+    DMA_config_Store(MMA_C_START, outAddr, 1);
     DMA_runStore();
     waitForDMA();
 

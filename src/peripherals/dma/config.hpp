@@ -41,18 +41,18 @@ public:
 
     // ✅ Constructor now takes DMA_sync& as last parameter
     DMA_configUnit(sc_module_name name, TraceManager* tf,
-                   sc_address_space* space,
-                   uint64_t startAddress, uint64_t memorySize,
-                   DMA_sync& sync)
+        sc_address_space* space,
+        uint64_t startAddress, uint64_t memorySize,
+        DMA_sync& sync)
         : sc_slave_module<A_WIDTH, D_WIDTH>(name, tf, space, startAddress, memorySize)
         , sync_(sync)
     {
         if (tf) {
             const std::string prefix = std::string(name);
             tf->trace(fromAddress, prefix + ".fromAddress");
-            tf->trace(toAddress,   prefix + ".toAddress");
-            tf->trace(wordsNum,    prefix + ".wordsNum");
-            tf->trace(mode,        prefix + ".mode");
+            tf->trace(toAddress, prefix + ".toAddress");
+            tf->trace(wordsNum, prefix + ".wordsNum");
+            tf->trace(mode, prefix + ".mode");
         }
 
         SC_THREAD(evalConfig);
@@ -80,62 +80,58 @@ void DMA_configUnit<A_WIDTH, D_WIDTH>::evalConfig()
     while (true)
     {
         this->ready = SC_LOGIC_0;
-        this->out   = 0;
+        this->out = 0;
 
-        do { wait(this->clk.posedge_event()); }
-        while (this->chipSelect.read() != SC_LOGIC_1);
+        do { wait(this->clk.posedge_event()); } while (this->chipSelect.read() != SC_LOGIC_1);
 
         const uint64_t localAddress = this->address.read().to_uint64() / 4;
 
         if (this->write.read() == SC_LOGIC_1)
         {
             switch (localAddress) {
-                case 0:
-                    wordsNum = this->input.read();
-                    SC_REPORT_INFO("DMA-Config",
-                        std::format("wordsNum = 0x{}", this->input.read().to_string()).c_str());
-                    break;
-                case 1:
-                    fromAddress = this->input.read();
-                    SC_REPORT_INFO("DMA-Config",
-                        std::format("fromAddress = 0x{}", this->input.read().to_string()).c_str());
-                    break;
-                case 2:
-                    toAddress = this->input.read();
-                    SC_REPORT_INFO("DMA-Config",
-                        std::format("toAddress = 0x{}", this->input.read().to_string()).c_str());
-                    break;
-                case 3: {
-                    mode = this->input.read();
-                    const uint64_t m = this->input.read().to_uint64();
-                    SC_REPORT_INFO("DMA-Config",
-                        std::format("mode = {}", m).c_str());
+            case 0:
+                wordsNum = this->input.read();
+                SC_REPORT_INFO("DMA-Config",
+                    std::format("wordsNum = 0x{}", this->input.read().to_string()).c_str());
+                break;
+            case 1:
+                fromAddress = this->input.read();
+                SC_REPORT_INFO("DMA-Config",
+                    std::format("fromAddress = 0x{}", this->input.read().to_string()).c_str());
+                break;
+            case 2:
+                toAddress = this->input.read();
+                SC_REPORT_INFO("DMA-Config",
+                    std::format("toAddress = 0x{}", this->input.read().to_string()).c_str());
+                break;
+            case 3: {
+                mode = this->input.read();
+                const uint64_t m = this->input.read().to_uint64();
+                SC_REPORT_INFO("DMA-Config",
+                    std::format("mode = {}", m).c_str());
 
-                    if (m == 1) {
-                        sync_.config_done_ev.notify();
-                    } else if (m == 2 || m == 3) {
-                        sync_.start_transfer_ev.notify();
-                    }
-                    break;
+                if (m == 1) {
+                    sync_.config_done_ev.notify();
                 }
-                default:
-                    SC_REPORT_ERROR("DMA-Config",
-                        std::format("Invalid write address {} in config state",
-                                    localAddress).c_str());
-                    break;
+                else if (m == 2 || m == 3) {
+                    sync_.start_transfer_ev.notify();
+                }
+                break;
+            }
+            default:
+                SC_REPORT_ERROR("DMA-Config",
+                    std::format("Invalid write address {} in config state",
+                        localAddress).c_str());
+                break;
             }
         }
         else if (this->read.read() == SC_LOGIC_1)
         {
+            sc_lv<D_WIDTH> val = 0;
             if (localAddress == 4) {
-                sc_lv<D_WIDTH> val = 0;
                 val[0] = sync_.transfer_done ? SC_LOGIC_1 : SC_LOGIC_0;
-                this->out = val;
-            } else {
-                SC_REPORT_ERROR("DMA-Config",
-                    std::format("Invalid read address {} for process check",
-                                localAddress).c_str());
             }
+            this->out = val;
         }
 
         this->ready = SC_LOGIC_1;

@@ -63,6 +63,8 @@ void MMA_bufferUnit<A_WIDTH, D_WIDTH>::evalLoad()
         sync_.load_done = false;
         wait(sync_.config_done_ev);
 
+        wait(this->clk.posedge_event());
+        
         A->setShape(_A_width.read().to_int(),  _A_length.read().to_int());
         B->setShape(_B_width.read().to_int(),  _B_length.read().to_int());
         C->setShape(_A_width.read().to_int(),  _B_length.read().to_int());

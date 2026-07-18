@@ -4,7 +4,7 @@
 set -e
 
 # ================= Configuration =================
-TEST_NAME="${1:-write-read}"
+TEST_NAME="${1:-mlp-pre-test}"
 SRC_FILE="src" # source file name without extension (.c, .elf, etc.)
 # =================================================
 
@@ -18,15 +18,24 @@ mkdir -p include
 echo "=== [1/7] Compiling RISC-V C code (${TEST_DIR}/${SRC_FILE}.c) ==="
 export PATH="/mnt/d/MCI/cc-cyclea-mlp/external/riscv-gnu-toolchain-app/bin:$PATH"
 
+LIBGCC_PATH=$(riscv32-unknown-elf-gcc -march=rv32im_zicsr -mabi=ilp32 -print-libgcc-file-name)
+
 riscv32-unknown-elf-gcc \
     -march=rv32im_zicsr \
     -mabi=ilp32 \
     -O2 \
+    -c "${TEST_DIR}/${SRC_FILE}.c" \
+    -o "${TEST_DIR}/${SRC_FILE}.o"
+
+riscv32-unknown-elf-gcc \
+    -march=rv32im_zicsr \
+    -mabi=ilp32 \
     -nostartfiles \
     -T link/link.common.ld \
     link/crt0.boot_M.S \
-    "${TEST_DIR}/${SRC_FILE}.c" \
-    -o "${TEST_DIR}/${SRC_FILE}.elf"
+    "${TEST_DIR}/${SRC_FILE}.o" \
+    -o "${TEST_DIR}/${SRC_FILE}.elf" \
+    "${LIBGCC_PATH}"
 
 echo "=== [2/7] Generating Disassembly ==="
 riscv32-unknown-elf-objdump -d "${TEST_DIR}/${SRC_FILE}.elf" > "${TEST_DIR}/${SRC_FILE}.s"

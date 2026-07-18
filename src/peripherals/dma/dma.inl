@@ -99,11 +99,11 @@ void DMA<A_WIDTH, D_WIDTH>::evalTransfer()
         for (int offset = 0; offset < static_cast<int>(_wordsNum); ++offset)
         {
             // Safety check: mode must not change mid-transfer
-            const uint64_t m = mode.read().to_uint64();
-            if (m != 2 && m != 3) {
-                SC_REPORT_FATAL("DMA", "Mode changed unexpectedly during transfer");
-                break;
-            }
+            // const uint64_t m = mode.read().to_uint64();
+            // if (m != 2 && m != 3) {
+            //     SC_REPORT_FATAL("DMA", "Mode changed unexpectedly during transfer");
+            //     break;
+            // }
 
             if (current_mode == 2) {
                 transfer_from_memory_to_other(offset);

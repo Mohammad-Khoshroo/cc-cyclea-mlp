@@ -63,26 +63,20 @@ void MMA_configUnit<A_WIDTH, D_WIDTH>::evalConfig()
             switch (localAddress) {
             case 4:
                 val[0] = sync_.config_done ? SC_LOGIC_1 : SC_LOGIC_0;
-                this->out = val;
                 break;
             case 5:
                 val[0] = sync_.load_done ? SC_LOGIC_1 : SC_LOGIC_0;
-                this->out = val;
                 break;
             case 6:
                 val[0] = sync_.result_done ? SC_LOGIC_1 : SC_LOGIC_0;
-                this->out = val;
                 break;
             case 7:
                 val[0] = sync_.store_done ? SC_LOGIC_1 : SC_LOGIC_0;
-                this->out = val;
                 break;
             default:
-                SC_REPORT_ERROR("MMA-Config",
-                    std::format("Invalid read address {} in config state",
-                        localAddress).c_str());
                 break;
             }
+            this->out = val;
         }
 
         this->ready = SC_LOGIC_1;

@@ -3,7 +3,7 @@
 
 #include <string>
 
-#define TEST_NAME "write-read"
+#define TEST_NAME "mlp-pre-test"
 
 #define TEST_MEM "data/"+std::string(TEST_NAME)+".csv"
 #define OUT_JSON "out/"+std::string(TEST_NAME)+"/wave.json"
