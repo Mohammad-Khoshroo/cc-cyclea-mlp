@@ -86,7 +86,8 @@ void machine_trap_handler(void) {
 #define MMA_B_LENGTH    (*(volatile int*)(MMA_BASE + 12))  // case 3: _B_length
 
 // -------- Constants --------
-#define DATA_MEMORY_START  0x00001000   // byte address of dataram
+// #define DATA_MEMORY_START  0x00001000   // byte address of dataram
+#define DATA_MEMORY_START  0x00001100
 
 // MMA buffer word addresses (on exclusive/DMA bus)
 #define MMA_A_START   0    // A starts at word 0

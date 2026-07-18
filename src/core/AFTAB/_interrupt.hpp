@@ -98,6 +98,16 @@ namespace AFTAB {
                     interruptSignals.read()[1], "00", interruptSignals.read()[0]);
 
             }
+            if (interruptSignals.read()[5] == "1" || interruptSignals.read()[1] == "1") {
+            cout << "[DEBUG pendingInterrupt] "
+                 << "interruptSignals=" << interruptSignals.read() 
+                 << " MIP[11]=" << CSR[MIP].value[11]
+                 << " MIE[11]=" << CSR[MIE].value[11]
+                 << " MSTATUS[3]=" << CSR[MSTATUS].value[3]
+                 << " currPriv=" << currPrivilegeMode
+                 << " interruptRaise=" << interruptRaise
+                 << endl;
+        }
 
             // Issuing Interrupts based on their priority
             if ((currPrivilegeMode == USER || (currPrivilegeMode == MACHINE && CSR[MSTATUS].value[3] == "1"))

@@ -15,12 +15,14 @@ namespace AFTAB {
 		PCregister = PC_INIT;
 		data32_t Inst;
 
+		currPrivilegeMode = MACHINE;
+
 		// Initialization
 		MST.RegFile[2] = 200;
 
 		// CSRs are set to their reset values.
-		CSR[MIP].value[11] = 1;
-		CSR[MIE].value[11] = 1;
+		// CSR[MIP].value[11] = 1;
+		// CSR[MIE].value[11] = 1;
 
 		this->write = SC_LOGIC_0;
 
