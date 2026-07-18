@@ -21,8 +21,9 @@ void MMA<A_WIDTH, D_WIDTH>::evalResult()
         buffer->C->print();
 
         interrupt = SC_LOGIC_1;
-
-        wait();
+        for (int i = 0; i < 2000; ++i) {
+            wait(clk.posedge_event());
+        }
     }
 }
 
