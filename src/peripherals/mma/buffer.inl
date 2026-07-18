@@ -97,7 +97,7 @@ void MMA_bufferUnit<A_WIDTH, D_WIDTH>::evalLoad()
         this->ready = SC_LOGIC_0;
         this->out = sc_lv<D_WIDTH>('Z');  // high-Z
 
-        wait();
+        wait(this->clk.posedge_event());
     }
 }
 
@@ -168,7 +168,7 @@ void MMA_bufferUnit<A_WIDTH, D_WIDTH>::evalStore()
 
         SC_REPORT_INFO("MMA-buffer", "store buffer is done!");
 
-        wait();
+        wait(this->clk.posedge_event());
     }
 }
 

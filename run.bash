@@ -4,7 +4,7 @@
 set -e
 
 # ================= Configuration =================
-TEST_NAME="${1:-mlp-pre-test}"
+TEST_NAME="${1:-mlp-test}"
 SRC_FILE="src" # source file name without extension (.c, .elf, etc.)
 # =================================================
 
